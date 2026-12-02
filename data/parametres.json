@@ -1,0 +1,48 @@
+{
+  "horizon_semaines": 12,
+  "semaines_par_an": 52,
+  "facteur_sinuosite": 1.25,
+  "m1": {
+    "cout_transport_pal_km": 0.35,
+    "budget_capex": 3200000,
+    "distance_max_km": 260,
+    "nb_min_entrepots": 2,
+    "nb_max_entrepots": 5
+  },
+  "m2": {
+    "cout_transport_pal_km": 0.2,
+    "part_max_fournisseur": 0.75,
+    "emission_kg_pal_km": 0.08,
+    "co2_max_tonnes": 44.0,
+    "penalite_rupture": 6000
+  },
+  "m3": {
+    "budget_achat_hebdo": 400000,
+    "facteur_reception": 1.2,
+    "penalite_vente_perdue": 3000
+  },
+  "m4": {
+    "capacite_camion_pal": 14,
+    "cout_km": 2.2,
+    "cout_fixe_camion": 180,
+    "cout_location_camion": 450,
+    "max_location": 3,
+    "vitesse_kmh": 65,
+    "service_fixe_min": 20,
+    "service_par_pal_min": 3,
+    "depart_min": 240,
+    "duree_max_tournee_min": 600,
+    "penalite_retard_min": 15,
+    "livraisons_par_semaine": 3,
+    "temps_limite_s": 20
+  },
+  "scenario": {
+    "nom": "Référence",
+    "mult_transport": 1.0,
+    "mult_demande": 1.0,
+    "sites_indisponibles": [],
+    "mult_capacite_fournisseur": {},
+    "mult_budget_capex": 1.0,
+    "mult_budget_achat": 1.0
+  }
+}

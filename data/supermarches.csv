@@ -1,0 +1,27 @@
+id,nom,lat,lon,format,tw_debut,tw_fin
+C01,Tunis Centre,36.8,10.18,Super,360,720
+C02,Ariana,36.86,10.19,Hyper,300,600
+C03,La Marsa,36.88,10.32,Super,360,720
+C04,Les Berges du Lac,36.84,10.27,Hyper,300,600
+C05,Ben Arous,36.75,10.22,Super,360,720
+C06,Manouba,36.81,10.09,Proximite,420,780
+C07,Bizerte,37.27,9.87,Super,360,720
+C08,Mateur,37.04,9.66,Proximite,420,780
+C09,Béja,36.73,9.18,Super,360,720
+C10,Jendouba,36.5,8.78,Proximite,420,780
+C11,Le Kef,36.17,8.7,Proximite,420,780
+C12,Nabeul,36.45,10.73,Super,360,720
+C13,Hammamet,36.4,10.61,Hyper,300,600
+C14,Zaghouan,36.4,10.14,Proximite,420,780
+C15,Sousse Centre,35.83,10.64,Hyper,300,600
+C16,Sousse Sahloul,35.84,10.59,Super,360,720
+C17,Monastir,35.77,10.83,Super,360,720
+C18,Mahdia,35.5,11.06,Proximite,420,780
+C19,Kairouan,35.67,10.09,Super,360,720
+C20,Siliana,36.08,9.37,Proximite,420,780
+C21,Sfax Centre,34.73,10.75,Hyper,300,600
+C22,Sfax Route de Tunis,34.8,10.72,Super,360,720
+C23,Gabès,33.89,10.09,Super,360,720
+C24,Médenine,33.35,10.5,Proximite,420,780
+C25,Gafsa,34.42,8.78,Proximite,420,780
+C26,Sidi Bouzid,35.04,9.48,Super,360,720
