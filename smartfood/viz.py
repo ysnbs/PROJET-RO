@@ -30,7 +30,7 @@ def depot_colors(r: dict) -> dict:
 def network_map(r: dict, show_flows=True, show_routes=True, show_assign=False) -> folium.Map:
     ds = r["dataset"]
     col = depot_colors(r)
-    fmap = folium.Map(location=[35.6, 9.9], zoom_start=7, tiles="cartodbpositron")
+    fmap = folium.Map(location=[35.6, 9.9], zoom_start=7, tiles="OpenStreetMap")
     ent = r["m1"]["entrepots"].set_index("entrepot")
     sites = ds.sites_candidats.set_index("id")
     sm = ds.supermarches.set_index("id")
