@@ -1,1 +1,8 @@
 .venv/
+rapport/main.aux
+rapport/main.log
+rapport/main.out
+rapport/main.toc
+rapport/main.synctex.gz
+rapport/main.fls
+rapport/main.fdb_latexmk

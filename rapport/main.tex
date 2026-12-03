@@ -3,57 +3,98 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\IfFileExists{french.ldf}{\usepackage[french]{babel}}{\usepackage{babel}\babelprovide[import,main]{french}}
-\usepackage[margin=2.3cm]{geometry}
+\usepackage[french]{babel}
+\frenchbsetup{StandardLists=true}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx,float,caption,subcaption}
 \usepackage{booktabs,tabularx,array,multirow,longtable}
-\usepackage[dvipsnames,table]{xcolor}
+\usepackage[table]{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\usepackage{adjustbox}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
 \usepackage{listings}
 \usepackage[most]{tcolorbox}
-\usepackage[hidelinks]{hyperref}
+\usepackage{hyperref}
 
-\definecolor{sfgreen}{HTML}{14632B}
-\definecolor{sfdark}{HTML}{0B3D1A}
-\definecolor{sfblue}{HTML}{257DE0}
-\definecolor{sforange}{HTML}{F47230}
-\definecolor{sfaqua}{HTML}{00B894}
-\definecolor{sfyellow}{HTML}{F2A600}
-\definecolor{sfgray}{HTML}{666666}
+% ---------------------------------------------------------------- couleurs (sobres : noir et gris)
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{mid}{HTML}{4D4D4D}
+\definecolor{soft}{HTML}{808080}
+\definecolor{hair}{HTML}{BFBFBF}
+
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,
+            bookmarksnumbered=true,pdfborder={0 0 0}}
+
+% ---------------------------------------------------------------- mise en page générale
+\linespread{1.1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt}
+\setlength{\headheight}{14pt}
+\renewcommand{\arraystretch}{1.25}
 
 \newcolumntype{C}{>{\centering\arraybackslash}X}
 \graphicspath{{figures/}}
-\setlist{itemsep=2pt,topsep=4pt}
-\captionsetup{font=small,labelfont={bf,color=sfgreen}}
-\titleformat{\chapter}[hang]{\Huge\bfseries\color{sfdark}}{\thechapter\hspace{12pt}\textcolor{sfgreen}{|}\hspace{12pt}}{0pt}{}
-\titlespacing*{\chapter}{0pt}{-10pt}{22pt}
-\titleformat{\section}{\Large\bfseries\color{sfgreen}}{\thesection}{0.8em}{}
-\titleformat{\subsection}{\large\bfseries\color{sfdark}}{\thesubsection}{0.8em}{}
+
+\setlist{itemsep=3pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{label=\textbullet}
+\setlist[enumerate]{label=\arabic*.}
+
+\captionsetup{font=small,labelfont=bf,skip=8pt}
+
+% ---------------------------------------------------------------- titres
+\titleformat{\chapter}[hang]
+  {\huge\bfseries\color{ink}}
+  {\thechapter\hspace{12pt}\textcolor{hair}{|}\hspace{12pt}}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-10pt}{26pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{20pt}{8pt}
+\titleformat{\subsection}{\large\bfseries\color{mid}}{\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+
+% ---------------------------------------------------------------- en-têtes et pieds de page
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{sfgray}SmartFood}
-\fancyhead[R]{\small\color{sfgray}\nouppercase{\leftmark}}
-\fancyfoot[C]{\thepage}
+\fancyhead[L]{\small\color{soft}SmartFood}
+\fancyhead[R]{\small\color{soft}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\color{soft}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\color{hair}\hrule width\headwidth height\headrulewidth}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\small\color{soft}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
 
-\lstset{basicstyle=\ttfamily\small,backgroundcolor=\color{gray!8},frame=single,rulecolor=\color{gray!30},
-        breaklines=true,columns=fullflexible,keepspaces=true}
-\newtcolorbox{modelbox}[1]{colback=sfgreen!3,colframe=sfgreen!70,fonttitle=\bfseries,title=#1,
+% ---------------------------------------------------------------- code
+\lstset{basicstyle=\ttfamily\small,backgroundcolor=\color{gray!8},frame=single,rulecolor=\color{gray!35},
+        breaklines=true,columns=fullflexible,keepspaces=true,
+        xleftmargin=4pt,xrightmargin=4pt,aboveskip=8pt,belowskip=8pt}
+
+% ---------------------------------------------------------------- encadrés
+\newtcolorbox{modelbox}[1]{colback=gray!4,colframe=mid,fonttitle=\bfseries,title=#1,
   boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,breakable}
-\newtcolorbox{insight}{colback=sfblue!5,colframe=sfblue!60,boxrule=0.5pt,arc=2pt,left=6pt,right=6pt,breakable}
+\newtcolorbox{insight}{enhanced,colback=gray!6,colframe=gray!6,boxrule=0pt,sharp corners,
+  borderline west={2.5pt}{0pt}{mid},left=10pt,right=8pt,top=6pt,bottom=6pt,breakable}
 
+% ---------------------------------------------------------------- logo de l'établissement
+% Placez le fichier figures/logo.png ; sinon un cadre vide est affiché
+\newcommand{\logoetab}{%
+  \IfFileExists{figures/insat_logo.png}%
+    {\includegraphics[height=3cm,keepaspectratio]{insat_logo.png}}%
+    {\fcolorbox{hair}{white}{\parbox[c][3cm][c]{6cm}{\centering\color{soft}\footnotesize Logo de l'établissement}}}}
+
+% ---------------------------------------------------------------- photos des membres
 % Photo d'identité : placez figures/membres/membreN.jpg ; sinon un cadre vide est affiché
 \newcommand{\membre}[3]{%
   \begin{minipage}[t]{0.23\textwidth}\centering
     \IfFileExists{figures/membres/membre#1.jpg}%
       {\includegraphics[width=2.6cm,height=3.2cm,keepaspectratio]{membres/membre#1.jpg}}%
-      {\fcolorbox{gray!50}{gray!6}{\parbox[c][3.2cm][c]{2.6cm}{\centering\color{gray}\footnotesize Photo\\d'identité}}}\\[4pt]
-    {\bfseries #2}\\ {\small #3}
+      {\fcolorbox{hair}{gray!6}{\parbox[c][3.2cm][c]{2.6cm}{\centering\color{soft}\footnotesize Photo\\d'identité}}}\\[6pt]
+    {\bfseries #2}\\ {\small\color{soft} #3}
   \end{minipage}}
 
 \begin{document}
@@ -61,62 +102,71 @@
 
 % ================================================================= GARDE
 \begin{titlepage}
-\begin{tikzpicture}[remember picture,overlay]
-  \fill[sfdark] (current page.north west) rectangle ([yshift=-9.5cm]current page.north east);
-  \fill[sfgreen] ([yshift=-9.5cm]current page.north west) rectangle ([yshift=-9.9cm]current page.north east);
-\end{tikzpicture}
-\vspace*{0.6cm}
-{\color{white}
-\noindent{\large Travaux Pratiques de Recherche Opérationnelle}\\[0.8cm]
-{\fontsize{40}{44}\selectfont\bfseries SmartFood}\\[0.4cm]
-{\LARGE Suite intégrée d'aide à la décision pour la\\[0.15cm] chaîne d'approvisionnement alimentaire}\\[0.5cm]
-{\large Localisation $\cdot$ Approvisionnement $\cdot$ Stocks $\cdot$ Tournées — Python \& Gurobi}}
+  \thispagestyle{empty}
+  \centering
 
-\vspace{4.2cm}
-\begin{center}
-\begin{tikzpicture}[node distance=0.35cm,
-  b/.style={rounded corners=3pt,draw=sfgreen,line width=0.8pt,fill=sfgreen!6,minimum width=3.3cm,minimum height=1.1cm,align=center,font=\small}]
-\node[b] (a) {\textbf{M1}\\Localisation (PLNE)};
-\node[b,right=of a] (b) {\textbf{M2}\\Approvisionnement (PL)};
-\node[b,right=of b] (c) {\textbf{M3}\\Stocks (PLM)};
-\node[b,right=of c] (d) {\textbf{M4}\\Tournées (PLNE)};
-\draw[-{Stealth},sfgreen,thick] (a)--(b); \draw[-{Stealth},sfgreen,thick] (b)--(c); \draw[-{Stealth},sfgreen,thick] (c)--(d);
-\end{tikzpicture}
-\end{center}
+  % --- logo de l'établissement
+  \vspace*{0.5cm}
+  \logoetab
 
-\vspace{2.2cm}
-\begin{center}
-\begin{tabular}{rl}
-\textbf{Organisation :} & groupe de 8 étudiants \\
-\textbf{Encadrant :} & \textit{[Nom de l'enseignant]} \\
-\textbf{Établissement :} & \textit{[Nom de l'établissement]} \\
-\textbf{Année universitaire :} & 2026 -- 2027 \\
-\textbf{Date de remise :} & 12 décembre 2026 \\
-\end{tabular}
-\end{center}
+  \vspace{2.2cm}
+  {\large\color{mid}Travaux Pratiques de Recherche Opérationnelle\par}
+
+  \vspace{0.6cm}
+  {\color{hair}\rule{0.6\textwidth}{0.6pt}\par}
+  \vspace{0.8cm}
+
+  {\fontsize{40}{46}\selectfont\bfseries\color{ink}SmartFood\par}
+
+  \vspace{0.6cm}
+  {\Large\color{ink}Suite intégrée d'aide à la décision pour la\\[0.15cm] chaîne d'approvisionnement alimentaire\par}
+
+  \vspace{0.8cm}
+  {\color{hair}\rule{0.6\textwidth}{0.6pt}\par}
+  \vspace{0.6cm}
+
+  {\normalsize\color{mid}Localisation $\cdot$ Approvisionnement $\cdot$ Stocks $\cdot$ Tournées — Python \& Gurobi\par}
+
+  \vspace{1.6cm}
+  \begin{tikzpicture}[node distance=0.55cm,
+      b/.style={rounded corners=2pt,draw=mid,line width=0.6pt,fill=gray!5,text width=2.9cm,minimum height=1.2cm,align=center,font=\footnotesize,inner sep=3pt}]
+    \node[b] (a) {\textbf{M1}\\Localisation (PLNE)};
+    \node[b,right=of a] (b) {\textbf{M2}\\Approvisionnement (PL)};
+    \node[b,right=of b] (c) {\textbf{M3}\\Stocks (PLM)};
+    \node[b,right=of c] (d) {\textbf{M4}\\Tournées (PLNE)};
+    \draw[-{Stealth},mid,thick] (a)--(b);
+    \draw[-{Stealth},mid,thick] (b)--(c);
+    \draw[-{Stealth},mid,thick] (c)--(d);
+  \end{tikzpicture}
+
+  \vfill
+  {\renewcommand{\arraystretch}{1.6}
+    \begin{tabular}{r@{\hspace{1em}}l}
+      \textbf{Organisation :}        & groupe de 8 étudiants             \\
+      \textbf{Encadrant :}           & \textit{[Nom de l'enseignant]}    \\
+      \textbf{Établissement :}       & \textit{[Nom de l'établissement]} \\
+      \textbf{Année universitaire :} & 2026 -- 2027                      \\
+      \textbf{Date de remise :}      & 12 décembre 2026                  \\
+    \end{tabular}\par}
+  \vspace*{0.5cm}
 \end{titlepage}
 
 % ================================================================= MEMBRES
 \chapter*{Membres du groupe}
 \addcontentsline{toc}{chapter}{Membres du groupe}
 \markboth{Membres du groupe}{}
-\vspace{0.5cm}
+\vspace{1cm}
 \begin{center}
-\membre{1}{Prénom NOM}{Chef de projet}\hfill
-\membre{2}{Prénom NOM}{Module 1 — Localisation}\hfill
-\membre{3}{Prénom NOM}{Module 2 — Approvisionnement}\hfill
-\membre{4}{Prénom NOM}{Module 3 — Stocks}\\[1.2cm]
-\membre{5}{Prénom NOM}{Module 4 — Tournées}\hfill
-\membre{6}{Prénom NOM}{Interface Streamlit}\hfill
-\membre{7}{Prénom NOM}{Données \& visualisation}\hfill
-\membre{8}{Prénom NOM}{Scénarios \& rapport}
+  \membre{1}{Prénom NOM}{Chef de projet}\hfill
+  \membre{2}{Prénom NOM}{Module 1 — Localisation}\hfill
+  \membre{3}{Prénom NOM}{Module 2 — Approvisionnement}\hfill
+  \membre{4}{Prénom NOM}{Module 3 — Stocks}\\[1.6cm]
+  \membre{5}{Prénom NOM}{Module 4 — Tournées}\hfill
+  \membre{6}{Prénom NOM}{Interface Streamlit}\hfill
+  \membre{7}{Prénom NOM}{Données \& visualisation}\hfill
+  \membre{8}{Prénom NOM}{Scénarios \& rapport}
 \end{center}
 \vfill
-\begin{insight}
-\small\textbf{Note :} les photos d'identité sont chargées automatiquement depuis
-\texttt{rapport/figures/membres/membre1.jpg} \dots\ \texttt{membre8.jpg}. Remplacer « Prénom NOM » et les rôles
-dans le fichier \texttt{main.tex} (commande \verb|\membre{n}{Nom}{Rôle}|).
-\end{insight}
 
 % ================================================================= RÉSUMÉ
 \chapter*{Résumé}
@@ -130,15 +180,15 @@ incluant le pic de consommation du Ramadan et de l'Aïd.
 Le problème global est décomposé en quatre sous-problèmes interconnectés, résolus successivement avec
 \texttt{gurobipy}, chacun consommant les sorties du précédent :
 \begin{enumerate}
-\item \textbf{M1 — Localisation-dimensionnement (PLNE)} : quels entrepôts ouvrir, de quelle taille, et quel
-supermarché affecter à quel entrepôt ;
-\item \textbf{M2 — Approvisionnement multi-fournisseurs avec mélange qualité (PL)} : combien acheter à chaque
-fournisseur pour chaque entrepôt ouvert, sous contraintes de capacité, de qualité moyenne, de diversification et
-d'émissions de CO\textsubscript{2} ; il fournit les coûts rendus et les prix duaux ;
-\item \textbf{M3 — Planification des commandes et des stocks (PLM)} : dimensionnement de lots multi-produits et
-multi-périodes avec coûts fixes de commande, péremption, stocks de sécurité, capacités et budget ;
-\item \textbf{M4 — Tournées de véhicules avec fenêtres de temps (PLNE)} : itinéraires des camions frigorifiques
-de chaque entrepôt pour le jour de pointe.
+  \item \textbf{M1 — Localisation-dimensionnement (PLNE)} : quels entrepôts ouvrir, de quelle taille, et quel
+        supermarché affecter à quel entrepôt ;
+  \item \textbf{M2 — Approvisionnement multi-fournisseurs avec mélange qualité (PL)} : combien acheter à chaque
+        fournisseur pour chaque entrepôt ouvert, sous contraintes de capacité, de qualité moyenne, de diversification et
+        d'émissions de CO\textsubscript{2} ; il fournit les coûts rendus et les prix duaux ;
+  \item \textbf{M3 — Planification des commandes et des stocks (PLM)} : dimensionnement de lots multi-produits et
+        multi-périodes avec coûts fixes de commande, péremption, stocks de sécurité, capacités et budget ;
+  \item \textbf{M4 — Tournées de véhicules avec fenêtres de temps (PLNE)} : itinéraires des camions frigorifiques
+        de chaque entrepôt pour le jour de pointe.
 \end{enumerate}
 L'application Streamlit permet d'importer les données (CSV, Excel, JSON), de paramétrer des scénarios (hausse des
 coûts de transport, panne d'entrepôt, défaillance d'un fournisseur, hausse de la demande, restriction budgétaire),
@@ -146,6 +196,7 @@ de visualiser les résultats (cartes, tableaux de bord, diagrammes de Sankey, pl
 JSON, base SQLite commune). Dans le scénario de référence, le réseau optimal ouvre 4 entrepôts pour un coût
 logistique total de 4,24~MTND sur 12 semaines (1\,088~TND par palette) avec un taux de service de 100\,\%.
 
+\clearpage
 \tableofcontents
 
 % ================================================================= 1
@@ -162,17 +213,17 @@ dattes à Gabès) et un réseau de points de vente étiré sur plus de 500~km en
 Nous considérons une enseigne fictive qui souhaite reconfigurer son réseau logistique. Les décisions à prendre
 relèvent de trois horizons :
 \begin{itemize}
-\item \textbf{stratégique} (plusieurs années) : implantation et taille des entrepôts régionaux ;
-\item \textbf{tactique} (trimestre) : choix des fournisseurs et volumes contractuels, politique de commandes et de stocks ;
-\item \textbf{opérationnel} (jour) : organisation des tournées de livraison des supermarchés.
+  \item \textbf{stratégique} (plusieurs années) : implantation et taille des entrepôts régionaux ;
+  \item \textbf{tactique} (trimestre) : choix des fournisseurs et volumes contractuels, politique de commandes et de stocks ;
+  \item \textbf{opérationnel} (jour) : organisation des tournées de livraison des supermarchés.
 \end{itemize}
 
 \section{Problématique}
 \begin{insight}
-\textit{Comment concevoir et piloter un réseau fournisseurs $\rightarrow$ entrepôts $\rightarrow$ supermarchés qui
-minimise le coût logistique total sur un horizon de 12 semaines, tout en garantissant le niveau de service, la
-qualité et la fraîcheur des produits, le respect des budgets et des capacités, et la robustesse face aux aléas
-(hausse des coûts, panne, défaillance d'un fournisseur, pic de demande) ?}
+  \textit{Comment concevoir et piloter un réseau fournisseurs $\rightarrow$ entrepôts $\rightarrow$ supermarchés qui
+    minimise le coût logistique total sur un horizon de 12 semaines, tout en garantissant le niveau de service, la
+    qualité et la fraîcheur des produits, le respect des budgets et des capacités, et la robustesse face aux aléas
+    (hausse des coûts, panne, défaillance d'un fournisseur, pic de demande) ?}
 \end{insight}
 Un modèle monolithique couvrant les quatre niveaux serait de très grande taille (localisation $\times$ flots
 $\times$ temps $\times$ routage) et difficilement exploitable. Nous adoptons une \textbf{décomposition hiérarchique}
@@ -185,57 +236,60 @@ données (tableau~\ref{tab:flux}) : les sorties d'un module sont les paramètres
 enregistrées dans une base SQLite commune.
 
 \begin{figure}[H]
-\centering
-\begin{tikzpicture}[
-  mod/.style={rounded corners=4pt,draw=sfgreen,line width=1pt,fill=sfgreen!7,minimum width=4.4cm,minimum height=1.6cm,align=center,font=\small},
-  dat/.style={rounded corners=2pt,draw=sfgray,fill=gray!6,minimum width=3.6cm,minimum height=0.9cm,align=center,font=\footnotesize},
-  arr/.style={-{Stealth[length=2.6mm]},line width=0.9pt,sfgreen!80!black},
-  lab/.style={font=\scriptsize,align=center,fill=white,inner sep=1.5pt}]
-\node[mod] (m1) at (0,0) {\textbf{M1 — Localisation}\\PLNE · binaires\\$y_{ws},\,x_{wc}$};
-\node[mod] (m2) at (9.4,0) {\textbf{M2 — Approvisionnement}\\PL · flots continus\\$x_{fwp},\,r_{wp}$};
-\node[mod] (m3) at (9.4,-4.6) {\textbf{M3 — Stocks \& commandes}\\PLM · lots, 12 semaines\\$q_{wpt},\,z_{wpt},\,I_{wpt}$};
-\node[mod] (m4) at (0,-4.6) {\textbf{M4 — Tournées VRPTW}\\PLNE · un modèle par dépôt\\$x_{ij},\,u_j,\,t_j$};
-\node[dat] (d) at (0,2.5) {Sites, magasins,\\demande, saisonnalité};
-\node[dat] (f) at (9.4,2.5) {Fournisseurs, offres,\\prix, qualité, CO\textsubscript{2}};
-\node[dat,minimum width=5cm] (db) at (4.7,-7.2) {\textbf{Base commune SQLite}\\KPI · tableaux de bord · export};
-\draw[arr] (d)--(m1); \draw[arr] (f)--(m2);
-\draw[arr] (m1)--node[lab,above=2pt]{entrepôts ouverts $\mathcal{W}^*$,\\affectation $w(c)$} (m2);
-\draw[arr] (m2)--node[lab,right=2pt]{coûts rendus $c_{wp}$,\\qualité moyenne} (m3);
-\draw[arr] (m1.south east)--node[lab,sloped,pos=0.42]{capacités, demande $D_{wpt}$} (m3.north west);
-\draw[arr] (m3)--node[lab,below=3pt,midway]{pointe $t^*$, quantités $q_j$} (m4);
-\draw[arr] (m1)--node[lab,left=2pt]{dépôts, clients $\mathcal{N}_w$,\\flotte $K_w$} (m4);
-\draw[arr,densely dashed,gray] (m4.south) |- (db.west);
-\draw[arr,densely dashed,gray] (m3.south) |- (db.east);
-\end{tikzpicture}
-\caption{Architecture globale de SmartFood : chaîne de modules interconnectés et base de données commune.}
-\label{fig:archi}
+  \centering
+  \begin{adjustbox}{max width=\textwidth}
+    \begin{tikzpicture}[
+      mod/.style={rounded corners=3pt,draw=mid,line width=0.8pt,fill=gray!6,minimum width=4.4cm,minimum height=1.6cm,align=center,font=\small},
+      dat/.style={rounded corners=2pt,draw=soft,fill=white,minimum width=3.6cm,minimum height=0.9cm,align=center,font=\footnotesize},
+      arr/.style={-{Stealth[length=2.6mm]},line width=0.8pt,mid},
+      lab/.style={font=\scriptsize,align=center,fill=white,inner sep=1.5pt}]
+      \node[mod] (m1) at (0,0) {\textbf{M1 — Localisation}\\PLNE · binaires\\$y_{ws},\,x_{wc}$};
+      \node[mod] (m2) at (9.4,0) {\textbf{M2 — Approvisionnement}\\PL · flots continus\\$x_{fwp},\,r_{wp}$};
+      \node[mod] (m3) at (9.4,-4.6) {\textbf{M3 — Stocks \& commandes}\\PLM · lots, 12 semaines\\$q_{wpt},\,z_{wpt},\,I_{wpt}$};
+      \node[mod] (m4) at (0,-4.6) {\textbf{M4 — Tournées VRPTW}\\PLNE · un modèle par dépôt\\$x_{ij},\,u_j,\,t_j$};
+      \node[dat] (d) at (0,2.5) {Sites, magasins,\\demande, saisonnalité};
+      \node[dat] (f) at (9.4,2.5) {Fournisseurs, offres,\\prix, qualité, CO\textsubscript{2}};
+      \node[dat,minimum width=5cm] (db) at (4.7,-7.2) {\textbf{Base commune SQLite}\\KPI · tableaux de bord · export};
+      \draw[arr] (d)--(m1); \draw[arr] (f)--(m2);
+      \draw[arr] (m1)--node[lab,above=2pt]{entrepôts ouverts $\mathcal{W}^*$,\\affectation $w(c)$} (m2);
+      \draw[arr] (m2)--node[lab,right=2pt]{coûts rendus $c_{wp}$,\\qualité moyenne} (m3);
+      \draw[arr] (m1.south east)--node[lab,sloped,pos=0.42]{capacités, demande $D_{wpt}$} (m3.north west);
+      \draw[arr] (m3)--node[lab,below=3pt,midway]{pointe $t^*$, quantités $q_j$} (m4);
+      \draw[arr] (m1)--node[lab,left=2pt]{dépôts, clients $\mathcal{N}_w$,\\flotte $K_w$} (m4);
+      \draw[arr,densely dashed,soft] (m4.south) |- (db.west);
+      \draw[arr,densely dashed,soft] (m3.south) |- (db.east);
+    \end{tikzpicture}
+  \end{adjustbox}
+  \caption{Architecture globale de SmartFood : chaîne de modules interconnectés et base de données commune.}
+  \label{fig:archi}
 \end{figure}
 
 \begin{table}[H]
-\centering\small
-\caption{Données échangées entre les modules.}
-\label{tab:flux}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}X}
-\toprule
-De $\rightarrow$ vers & Donnée transmise & Utilisation dans le module aval \\
-\midrule
-M1 $\rightarrow$ M2 & Ensemble $\mathcal{W}^*$ des entrepôts ouverts, affectation $w(c)$ & Destinations des flots ; demande agrégée $D_{wp}=\sum_{c:w(c)=w}\sum_t d_{cpt}$ \\
-M1 $\rightarrow$ M3 & Taille de chaque entrepôt & Capacités de stockage froid/sec $\Sigma^F_w,\Sigma^S_w$ et de réception \\
-M1 $\rightarrow$ M3 & Affectation $w(c)$ & Demande hebdomadaire $D_{wpt}$ par entrepôt \\
-M2 $\rightarrow$ M3 & Coût rendu moyen $c_{wp}$ (achat + transport amont) & Coût unitaire d'achat et pénalité de vente perdue \\
-M3 $\rightarrow$ M4 & Plan de demande, semaine de pointe $t^*$ & Quantités à livrer par magasin et par tournée \\
-M1 $\rightarrow$ M4 & Dépôts, clients affectés $\mathcal{N}_w$, flotte $K_w$ & Un VRPTW indépendant par entrepôt \\
-M1–M4 $\rightarrow$ KPI & Coûts de chaque niveau & Coût logistique total, coût par palette, taux de service \\
-\bottomrule
-\end{tabularx}
+  \centering\small
+  \caption{Données échangées entre les modules.}
+  \label{tab:flux}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}X}
+    \toprule
+    \rowcolor{gray!15}
+    \textbf{De $\rightarrow$ vers} & \textbf{Donnée transmise}                                          & \textbf{Utilisation dans le module aval}                                        \\
+    \midrule
+    M1 $\rightarrow$ M2            & Ensemble $\mathcal{W}^*$ des entrepôts ouverts, affectation $w(c)$ & Destinations des flots ; demande agrégée $D_{wp}=\sum_{c:w(c)=w}\sum_t d_{cpt}$ \\
+    M1 $\rightarrow$ M3            & Taille de chaque entrepôt                                          & Capacités de stockage froid/sec $\Sigma^F_w,\Sigma^S_w$ et de réception         \\
+    M1 $\rightarrow$ M3            & Affectation $w(c)$                                                 & Demande hebdomadaire $D_{wpt}$ par entrepôt                                     \\
+    M2 $\rightarrow$ M3            & Coût rendu moyen $c_{wp}$ (achat + transport amont)                & Coût unitaire d'achat et pénalité de vente perdue                               \\
+    M3 $\rightarrow$ M4            & Plan de demande, semaine de pointe $t^*$                           & Quantités à livrer par magasin et par tournée                                   \\
+    M1 $\rightarrow$ M4            & Dépôts, clients affectés $\mathcal{N}_w$, flotte $K_w$             & Un VRPTW indépendant par entrepôt                                               \\
+    M1–M4 $\rightarrow$ KPI        & Coûts de chaque niveau                                             & Coût logistique total, coût par palette, taux de service                        \\
+    \bottomrule
+  \end{tabularx}
 \end{table}
 
 \section{Couverture des classes de programmation mathématique}
 \begin{table}[H]
-\centering\small
-\caption{Classe, taille et temps de résolution des modèles (scénario de référence, Gurobi 14).}
-\label{tab:tailles}
-\input{tables/tailles_modeles.tex}
+  \centering\small
+  \caption{Classe, taille et temps de résolution des modèles (scénario de référence, Gurobi 14).}
+  \label{tab:tailles}
+  \input{tables/tailles_modeles.tex}
 \end{table}
 Les trois classes exigées sont couvertes : le module M2 est un PL continu (et exploite la dualité), M1 et M4 sont
 des PLNE purs (toutes les variables sont binaires ou entières — dans M4, temps et charges sont exprimés en minutes
@@ -250,22 +304,23 @@ table) et fichier \texttt{parametres.json}. Les coordonnées sont celles des vil
 est estimée par la distance orthodromique (formule de Haversine) multipliée par un facteur de sinuosité de 1,25.
 
 \begin{table}[H]
-\centering\small
-\caption{Tables d'entrée.}
-\begin{tabularx}{\textwidth}{lcX}
-\toprule
-Table & Lignes & Contenu principal \\
-\midrule
-\texttt{produits} & 5 & type (froid/sec), durée de vie, coûts de stockage et de commande, quantité minimale, qualité minimale, ratio de stock de sécurité \\
-\texttt{sites\_candidats} & 8 & coordonnées, coût fixe annuel, CAPEX, débits et capacités de stockage froid/sec, flotte pour chaque taille S/L, disponibilité \\
-\texttt{supermarches} & 26 & coordonnées, format (Hyper, Super, Proximité), fenêtre horaire de livraison \\
-\texttt{demande} & 130 & demande hebdomadaire de base (palettes) par magasin et produit \\
-\texttt{saisonnalite} & 12 & coefficient hebdomadaire (1,22 à 1,33 pendant Ramadan et l'Aïd) \\
-\texttt{fournisseurs} & 9 & localisation des producteurs et de la centrale d'import de Radès \\
-\texttt{offres} & 18 & prix, capacité sur l'horizon, score de qualité (0–10) par couple fournisseur–produit \\
-\texttt{parametres.json} & — & 40 paramètres : coûts unitaires, budgets, vitesses, temps de service, pénalités, paramètres de scénario \\
-\bottomrule
-\end{tabularx}
+  \centering\small
+  \caption{Tables d'entrée.}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}lc>{\raggedright\arraybackslash}X}
+    \toprule
+    \rowcolor{gray!15}
+    \textbf{Table}            & \textbf{Lignes} & \textbf{Contenu principal}                                                                                                        \\
+    \midrule
+    \texttt{produits}         & 5               & type (froid/sec), durée de vie, coûts de stockage et de commande, quantité minimale, qualité minimale, ratio de stock de sécurité \\
+    \texttt{sites\_candidats} & 8               & coordonnées, coût fixe annuel, CAPEX, débits et capacités de stockage froid/sec, flotte pour chaque taille S/L, disponibilité     \\
+    \texttt{supermarches}     & 26              & coordonnées, format (Hyper, Super, Proximité), fenêtre horaire de livraison                                                       \\
+    \texttt{demande}          & 130             & demande hebdomadaire de base (palettes) par magasin et produit                                                                    \\
+    \texttt{saisonnalite}     & 12              & coefficient hebdomadaire (1,22 à 1,33 pendant Ramadan et l'Aïd)                                                                   \\
+    \texttt{fournisseurs}     & 9               & localisation des producteurs et de la centrale d'import de Radès                                                                  \\
+    \texttt{offres}           & 18              & prix, capacité sur l'horizon, score de qualité (0–10) par couple fournisseur–produit                                              \\
+    \texttt{parametres.json}  & —               & 40 paramètres : coûts unitaires, budgets, vitesses, temps de service, pénalités, paramètres de scénario                           \\
+    \bottomrule
+  \end{tabularx}
 \end{table}
 
 Au total, plus de \textbf{550 valeurs numériques} alimentent les modèles. La demande totale sur l'horizon est de
@@ -273,460 +328,14 @@ Au total, plus de \textbf{550 valeurs numériques} alimentent les modèles. La d
 
 \section{Hypothèses de modélisation}
 \begin{itemize}
-\item L'unité commune de quantité est la \textbf{palette} ; les capacités froid et sec sont distinctes.
-\item Les coûts fixes annuels des entrepôts sont ramenés à l'horizon au prorata $12/52$ dans le coût total.
-\item Les livraisons aux supermarchés ont lieu 3 fois par semaine ; M4 planifie un jour type de la semaine de pointe.
-\item La fraîcheur est modélisée par une gestion FIFO : le stock de fin de semaine ne peut excéder la demande des
-$L_p$ semaines suivantes (sinon une partie périmerait).
+  \item L'unité commune de quantité est la \textbf{palette} ; les capacités froid et sec sont distinctes.
+  \item Les coûts fixes annuels des entrepôts sont ramenés à l'horizon au prorata $12/52$ dans le coût total.
+  \item Les livraisons aux supermarchés ont lieu 3 fois par semaine ; M4 planifie un jour type de la semaine de pointe.
+  \item La fraîcheur est modélisée par une gestion FIFO : le stock de fin de semaine ne peut excéder la demande des
+        $L_p$ semaines suivantes (sinon une partie périmerait).
 \end{itemize}
 
-% ================================================================= 3
-\chapter{Modèles mathématiques}
-
-% ----------------------------------------------------------------- M1
-\section{Module 1 — Localisation-dimensionnement des entrepôts (PLNE)}
-\paragraph{Description.} Parmi 8 sites candidats, il faut choisir les entrepôts à ouvrir et leur taille (petite S ou
-grande L), puis affecter chaque supermarché à un unique entrepôt (approvisionnement mono-source, imposé par la
-logistique du froid). Le compromis est classique : ouvrir plus d'entrepôts augmente les coûts fixes mais réduit les
-distances de livraison. Les capacités de débit froid et sec sont distinctes, l'investissement est limité par un budget,
-une distance maximale de service garantit la fraîcheur et le nombre d'entrepôts est borné.
-
-\begin{modelbox}{Modèle M1}
-\textbf{Ensembles :} $\mathcal{W}$ sites candidats ; $\mathcal{S}=\{S,L\}$ tailles ; $\mathcal{C}$ supermarchés.
-
-\textbf{Paramètres :}
-$F_{ws}$ coût fixe annuel ; $K_{ws}$ coût d'investissement (CAPEX) ;
-$\overline{\Phi}^F_{ws},\overline{\Phi}^S_{ws}$ débits hebdomadaires froid/sec (palettes) ;
-$\bar d^F_c,\bar d^S_c$ demande hebdomadaire moyenne froid/sec du magasin $c$ ;
-$\delta_{wc}$ distance routière (km) ; $\tau$ coût de transport (TND/palette·km) ; $\Delta=52$ semaines/an ;
-$B$ budget d'investissement ; $D_{\max}$ distance maximale ; $n_{\min},n_{\max}$ bornes sur le nombre d'entrepôts ;
-$a_w\in\{0,1\}$ disponibilité du site.
-
-\textbf{Variables :} $y_{ws}\in\{0,1\}$ vaut 1 si le site $w$ est ouvert en taille $s$ ;
-$x_{wc}\in\{0,1\}$ vaut 1 si le magasin $c$ est servi par $w$.
-
-\textbf{Objectif} (coût annuel : coûts fixes + distribution aval estimée) :
-\begin{equation}
-\min\; \sum_{w\in\mathcal{W}}\sum_{s\in\mathcal{S}} F_{ws}\,y_{ws} \;+\; \Delta\,\tau \sum_{w\in\mathcal{W}}\sum_{c\in\mathcal{C}} \delta_{wc}\,(\bar d^F_c+\bar d^S_c)\,x_{wc}
-\end{equation}
-\textbf{Contraintes :}
-\begin{align}
-&\textstyle\sum_{w} x_{wc} = 1 && \forall c\in\mathcal{C} \quad\text{(affectation unique)}\\
-&\textstyle\sum_{s} y_{ws} \le a_w && \forall w\in\mathcal{W} \quad\text{(une taille, site disponible)}\\
-&x_{wc} \le \textstyle\sum_{s} y_{ws} && \forall w,c \quad\text{(affectation à un site ouvert)}\label{eq:ouvert}\\
-&\textstyle\sum_{c} \bar d^F_c\, x_{wc} \le \sum_{s}\overline{\Phi}^F_{ws}\,y_{ws} && \forall w \quad\text{(capacité froid)}\\
-&\textstyle\sum_{c} \bar d^S_c\, x_{wc} \le \sum_{s}\overline{\Phi}^S_{ws}\,y_{ws} && \forall w \quad\text{(capacité sec)}\\
-&\textstyle\sum_{w}\sum_{s} K_{ws}\, y_{ws} \le B && \text{(budget d'investissement)}\\
-&n_{\min} \le \textstyle\sum_{w}\sum_{s} y_{ws} \le n_{\max} && \text{(nombre d'entrepôts)}\\
-&x_{wc} = 0 && \forall (w,c) : \delta_{wc} > D_{\max} \quad\text{(distance de service)}\\
-&y_{ws}\in\{0,1\},\; x_{wc}\in\{0,1\}
-\end{align}
-\end{modelbox}
-La contrainte~\eqref{eq:ouvert}, désagrégée, renforce la relaxation linéaire par rapport à la version agrégée
-$\sum_c x_{wc}\le |\mathcal{C}|\sum_s y_{ws}$, ce qui accélère le \emph{branch-and-bound}.
-
-% ----------------------------------------------------------------- M2
-\section{Module 2 — Approvisionnement multi-fournisseurs et mélange qualité (PL)}
-\paragraph{Description.} Connaissant les entrepôts ouverts et leur demande agrégée (sorties de M1), on détermine
-les quantités achetées à chaque fournisseur pour chaque produit et chaque entrepôt sur l'horizon. Chaque offre a un
-prix, une capacité et un score de qualité. Pour chaque entrepôt et chaque produit, le \textbf{mélange} des
-provenances doit atteindre une qualité moyenne minimale — c'est un problème de mélange classique. On impose aussi
-une part maximale par fournisseur (diversification du risque) et un plafond d'émissions de CO\textsubscript{2} du
-transport amont. Un écart de rupture pénalisé garantit la faisabilité.
-
-\begin{modelbox}{Modèle M2}
-\textbf{Ensembles :} $\mathcal{F}$ fournisseurs ; $\mathcal{W}^*$ entrepôts ouverts (M1) ; $\mathcal{P}$ produits ;
-$\mathcal{O}\subseteq\mathcal{F}\times\mathcal{P}$ offres ; $\mathcal{P}^{div}$ produits proposés par au moins deux fournisseurs.
-
-\textbf{Paramètres :} $D_{wp}$ demande sur l'horizon issue de M1 ; $\pi_{fp}$ prix (TND/palette) ;
-$\kappa_{fp}$ capacité ; $\theta_{fp}$ qualité ; $\underline{\theta}_p$ qualité minimale ; $\delta_{fw}$ distance ;
-$\tau'$ coût de transport amont ; $\alpha$ part maximale d'un fournisseur ; $e$ émission (kg CO\textsubscript{2}/palette·km) ;
-$E_{\max}$ plafond d'émissions (t) ; $\rho$ pénalité de rupture.
-
-\textbf{Variables :} $x_{fwp}\ge 0$ palettes achetées à $f$ pour l'entrepôt $w$ ($(f,p)\in\mathcal{O}$) ; $r_{wp}\ge 0$ rupture.
-
-\textbf{Objectif :}
-\begin{equation}
-\min\; \sum_{(f,p)\in\mathcal{O}}\sum_{w\in\mathcal{W}^*} \left(\pi_{fp} + \tau'\delta_{fw}\right) x_{fwp} \;+\; \rho\sum_{w,p} r_{wp}
-\end{equation}
-\textbf{Contraintes :}
-\begin{align}
-&\textstyle\sum_{f:(f,p)\in\mathcal{O}} x_{fwp} + r_{wp} = D_{wp} && \forall w\in\mathcal{W}^*, p\in\mathcal{P} \quad\text{(demande)}\\
-&\textstyle\sum_{w} x_{fwp} \le \kappa_{fp} && \forall (f,p)\in\mathcal{O} \quad\text{(capacité fournisseur)}\label{eq:cap}\\
-&\textstyle\sum_{f} \left(\theta_{fp}-\underline{\theta}_p\right) x_{fwp} \ge 0 && \forall w,p \quad\text{(qualité moyenne du mélange)}\label{eq:qual}\\
-&x_{fwp} \le \alpha\, D_{wp} && \forall (f,p)\in\mathcal{O}, p\in\mathcal{P}^{div}, w \quad\text{(diversification)}\\
-&\textstyle\frac{e}{1000}\sum_{f,w,p} \delta_{fw}\, x_{fwp} \le E_{\max} && \text{(plafond CO\textsubscript{2})}\label{eq:co2}\\
-&x_{fwp}\ge 0,\; r_{wp}\ge 0
-\end{align}
-\end{modelbox}
-La contrainte~\eqref{eq:qual} est la linéarisation de la contrainte de mélange
-$\frac{\sum_f \theta_{fp}x_{fwp}}{\sum_f x_{fwp}}\ge \underline{\theta}_p$, obtenue en multipliant par le dénominateur positif.
-
-\paragraph{Sorties transmises.} Le coût rendu moyen $c_{wp}=\frac{\sum_f(\pi_{fp}+\tau'\delta_{fw})x_{fwp}}{\sum_f x_{fwp}}$
-alimente M3. Les \textbf{prix duaux} des contraintes \eqref{eq:cap}, \eqref{eq:qual} et \eqref{eq:co2} mesurent la valeur d'une palette de
-capacité supplémentaire, le coût marginal de la qualité et le coût marginal d'une tonne de CO\textsubscript{2}.
-
-% ----------------------------------------------------------------- M3
-\section{Module 3 — Planification multi-période des commandes et des stocks (PLM)}
-\paragraph{Description.} Chaque entrepôt doit décider, semaine par semaine et pour chaque produit, s'il passe une
-commande (coût fixe de lancement) et en quelle quantité. Commander rarement économise les coûts fixes mais gonfle les
-stocks (coûts de détention, risque de péremption, capacité limitée) ; commander souvent fait l'inverse. Le pic de
-Ramadan impose d'anticiper, alors que la capacité de réception, les durées de vie et le budget hebdomadaire d'achat
-limitent l'anticipation. Il s'agit d'un problème de dimensionnement de lots capacitaire multi-produits (CLSP).
-
-\begin{modelbox}{Modèle M3}
-\textbf{Ensembles :} $\mathcal{W}^*$ entrepôts ouverts ; $\mathcal{P}=\mathcal{P}^F\cup\mathcal{P}^S$ produits frais et secs ;
-$\mathcal{T}=\{1,\dots,12\}$ semaines.
-
-\textbf{Paramètres :} $D_{wpt}$ demande (M1) ; $c_{wp}$ coût rendu (M2) ; $f_p$ coût fixe de commande ;
-$h_p$ coût de stockage (TND/palette·semaine) ; $m_p$ quantité minimale de commande ; $L_p$ durée de vie (semaines) ;
-$ss_{wp}=\sigma_p\,\bar D_{wp}$ stock de sécurité ; $\Sigma^F_w,\Sigma^S_w$ capacités de stockage (taille choisie par M1) ;
-$\Phi^F_w=\phi\,\overline{\Phi}^F_{w}$, $\Phi^S_w=\phi\,\overline{\Phi}^S_{w}$ capacités de réception ;
-$B_t$ budget d'achat hebdomadaire ; $\lambda_{wp}=c_{wp}+\lambda_0$ pénalité de vente perdue ;
-$U_{wpt}=\max\big(ss_{wp},\sum_{k=t+1}^{t+L_p} D_{wpk}\big)$ stock maximal compatible avec la durée de vie ;
-$M_{wpt}=\sum_{k\ge t}D_{wpk}+U_{wpt}$ ; stock initial $I_{wp0}=ss_{wp}$.
-
-\textbf{Variables :} $q_{wpt}\ge 0$ quantité commandée ; $z_{wpt}\in\{0,1\}$ lancement de commande ;
-$I_{wpt}\ge 0$ stock de fin de semaine ; $l_{wpt}\ge 0$ ventes perdues.
-
-\textbf{Objectif :}
-\begin{equation}
-\min\; \sum_{w,p,t}\Big( c_{wp}\,q_{wpt} + f_p\, z_{wpt} + h_p\, I_{wpt} + \lambda_{wp}\, l_{wpt}\Big)
-\end{equation}
-\textbf{Contraintes :}
-\begin{align}
-&I_{wpt} = I_{wp,t-1} + q_{wpt} - D_{wpt} + l_{wpt} && \forall w,p,t \quad\text{(conservation des stocks)}\\
-&m_p\, z_{wpt} \le q_{wpt} \le M_{wpt}\, z_{wpt} && \forall w,p,t \quad\text{(lancement et MOQ)}\\
-&ss_{wp} \le I_{wpt} \le U_{wpt} && \forall w,p,t \quad\text{(sécurité et péremption FIFO)}\\
-&\textstyle\sum_{p\in\mathcal{P}^F} I_{wpt} \le \Sigma^F_w,\quad \sum_{p\in\mathcal{P}^S} I_{wpt} \le \Sigma^S_w && \forall w,t \quad\text{(capacité de stockage)}\\
-&\textstyle\sum_{p\in\mathcal{P}^F} q_{wpt} \le \Phi^F_w,\quad \sum_{p\in\mathcal{P}^S} q_{wpt} \le \Phi^S_w && \forall w,t \quad\text{(capacité de réception)}\\
-&\textstyle\sum_{w,p} c_{wp}\, q_{wpt} \le B_t && \forall t \quad\text{(budget d'achat)}\\
-&0\le l_{wpt}\le D_{wpt},\quad q_{wpt}\ge 0,\quad z_{wpt}\in\{0,1\}
-\end{align}
-\end{modelbox}
-La pénalité $\lambda_{wp}$ est indexée sur le coût d'achat pour qu'il ne soit jamais « rentable » de ne pas servir un
-produit cher (sans cela, l'huile d'olive à 4\,300~TND/palette serait sacrifiée dès que $\lambda_0<c_{wp}$).
-
-% ----------------------------------------------------------------- M4
-\section{Module 4 — Tournées de livraison avec fenêtres de temps (PLNE)}
-\paragraph{Description.} Pour chaque entrepôt ouvert, on construit les tournées des camions frigorifiques
-(capacité $Q=14$ palettes) desservant les supermarchés affectés par M1, avec les quantités de la semaine de pointe
-issues de M3. Chaque magasin doit être livré une fois, dans sa fenêtre horaire (Hyper 5h–10h, Super 6h–12h,
-Proximité 7h–13h), et chaque tournée doit durer au plus 10~h. La flotte propre dépend de la taille de l'entrepôt ;
-des camions peuvent être loués. Les fenêtres sont \emph{souples} : un retard est autorisé mais fortement pénalisé,
-ce qui garantit la faisabilité dans tous les scénarios. Nous utilisons la formulation à deux indices avec élimination
-des sous-tours de Miller–Tucker–Zemlin (MTZ) sur les charges et propagation des temps.
-
-\begin{modelbox}{Modèle M4 (pour chaque entrepôt $w\in\mathcal{W}^*$)}
-\textbf{Ensembles :} $\mathcal{N}$ magasins affectés à $w$ ; $\mathcal{V}=\{0\}\cup\mathcal{N}$ (0 = dépôt) ;
-$\mathcal{A}=\{(i,j)\in\mathcal{V}^2: i\neq j\}$.
-
-\textbf{Paramètres :} $\delta_{ij}$ distance (km) ; $\vartheta_{ij}=\lceil 60\,\delta_{ij}/v\rceil$ temps de trajet (min) ;
-$q_j=\lceil D_{j t^*}/\nu\rceil$ palettes par livraison ($\nu=3$ livraisons/semaine) ; $Q$ capacité ;
-$s_j=s^0+s^1 q_j$ temps de service ; $[a_j,b_j]$ fenêtre ; $t_0$ heure de départ ; $H$ durée maximale ;
-$K$ flotte propre ; $\bar R$ locations maximales ; $\gamma$ coût kilométrique ; $\varphi$ coût fixe d'un camion propre ;
-$\varphi^{loc}$ coût d'un camion loué ; $\beta$ pénalité de retard (TND/min) ; $M$ grande constante (1\,440~min).
-
-\textbf{Variables :} $x_{ij}\in\{0,1\}$ arc emprunté ; $u_j\in\mathbb{Z}$ charge cumulée à $j$ ; $t_j\in\mathbb{Z}$ début de
-service (min) ; $\ell_j\in\mathbb{Z}_+$ retard ; $k\in\{0,\dots,\bar R\}$ camions loués.
-
-\textbf{Objectif :}
-\begin{equation}
-\min\; \gamma\sum_{(i,j)\in\mathcal{A}}\delta_{ij}x_{ij} + \varphi\sum_{j\in\mathcal{N}}x_{0j} + (\varphi^{loc}-\varphi)\,k + \beta\sum_{j\in\mathcal{N}}\ell_j
-\end{equation}
-\textbf{Contraintes :}
-\begin{align}
-&\textstyle\sum_{i\in\mathcal{V}\setminus\{j\}} x_{ij} = 1,\quad \sum_{i\in\mathcal{V}\setminus\{j\}} x_{ji} = 1 && \forall j\in\mathcal{N} \quad\text{(une visite)}\\
-&\textstyle\sum_{j} x_{0j} = \sum_{j} x_{j0} \le K + k && \text{(flotte)}\\
-&\textstyle\sum_{j} x_{0j} \ge \big\lceil \sum_j q_j / Q \big\rceil && \text{(coupe : nombre minimal de camions)}\\
-&u_j \ge u_i + q_j - Q(1-x_{ij}),\quad q_j\le u_j\le Q && \forall i,j\in\mathcal{N}, i\neq j \quad\text{(MTZ, capacité)}\label{eq:mtz}\\
-&t_j \ge t_0 + \vartheta_{0j} - M(1-x_{0j}) && \forall j\in\mathcal{N}\\
-&t_j \ge t_i + s_i + \vartheta_{ij} - M(1-x_{ij}) && \forall i,j\in\mathcal{N}, i\neq j \quad\text{(propagation des temps)}\label{eq:temps}\\
-&a_j \le t_j \le b_j + \ell_j && \forall j\in\mathcal{N} \quad\text{(fenêtre souple)}\\
-&t_i + s_i + \vartheta_{i0} \le t_0 + H + M(1-x_{i0}) && \forall i\in\mathcal{N} \quad\text{(durée maximale)}\\
-&x_{ij}\in\{0,1\},\; u_j,t_j,\ell_j,k\in\mathbb{Z}_+
-\end{align}
-\end{modelbox}
-Les contraintes MTZ~\eqref{eq:mtz} éliminent les sous-tours : le long d'un arc emprunté, la charge cumulée croît
-strictement. Les contraintes de temps~\eqref{eq:temps} jouent le même rôle et rendent la formulation plus serrée.
-
-% ================================================================= 4
-\chapter{Architecture logicielle et interface}
-\section{Organisation du code}
-\begin{lstlisting}
-SmartFood/
-|-- app.py                     # interface Streamlit (5 pages)
-|-- run_scenarios.py           # execution en lot : scenarios, sensibilite, figures, tables
-|-- requirements.txt, README.md
-|-- data/                      # CSV + smartfood_donnees.xlsx + parametres.json
-|-- smartfood/
-|   |-- data.py                # chargement CSV/Excel/JSON, validation, distances, scenarios
-|   |-- m1_localisation.py     # PLNE localisation-dimensionnement
-|   |-- m2_approvisionnement.py# PL melange + prix duaux
-|   |-- m3_stocks.py           # PLM dimensionnement de lots
-|   |-- m4_tournees.py         # PLNE VRPTW par depot
-|   |-- pipeline.py            # chainage M1->M4, KPI, scenarios predefinis
-|   |-- viz.py                 # Plotly + cartes Folium
-|   `-- export.py              # Excel, JSON, base SQLite commune
-|-- tools/                     # generation des donnees, captures d'ecran
-`-- results/                   # sorties (xlsx, csv, smartfood.db)
-\end{lstlisting}
-
-\paragraph{Choix techniques.}
-\begin{itemize}
-\item \textbf{Modélisation :} \texttt{gurobipy} (Gurobi 14) ; chaque module est une fonction \texttt{solve()} pure qui
-reçoit le jeu de données et les sorties amont et renvoie un dictionnaire de résultats (DataFrames pandas).
-\item \textbf{Données :} \texttt{pandas} ; l'objet \texttt{Dataset} regroupe les tables et paramètres ; un
-scénario est appliqué sur une copie (\texttt{apply\_scenario}), ce qui garantit la comparabilité.
-\item \textbf{Base commune :} chaque exécution est historisée dans \texttt{results/smartfood.db} (table \texttt{runs}
-et une table par sortie de module, clé \texttt{run\_id}).
-\item \textbf{Interface :} Streamlit, Plotly (graphiques interactifs avec infobulles), Folium (carte géographique) et
-une carte schématique Plotly utilisable hors ligne.
-\end{itemize}
-
-\section{Présentation de l'interface}
-L'interface est organisée en cinq pages accessibles depuis la barre latérale.
-
-\begin{figure}[H]\centering
-\includegraphics[width=0.92\textwidth]{ui_donnees.png}
-\caption{Page « Données » : import de fichiers (référence, Excel, CSV/JSON), validation automatique, synthèse,
-édition des tables et des paramètres.}
-\end{figure}
-
-\begin{figure}[H]\centering
-\includegraphics[width=0.92\textwidth]{ui_optimisation.png}
-\caption{Page « Optimisation \& scénario » : curseurs des paramètres (transport, demande, budgets), pannes
-d'entrepôts, défaillances de fournisseurs, puis lancement de la chaîne M1 $\rightarrow$ M4 avec barre de progression et KPI.}
-\end{figure}
-
-\begin{figure}[H]\centering
-\includegraphics[width=0.92\textwidth]{ui_resultats_carte.png}
-\caption{Page « Résultats », onglet « Vue réseau » : indicateurs clés et carte interactive du réseau optimisé.}
-\end{figure}
-
-\begin{figure}[H]\centering
-\begin{subfigure}{0.49\textwidth}\includegraphics[width=\textwidth]{ui_m1.png}\caption{M1 : taux d'utilisation, entrepôts, affectations}\end{subfigure}\hfill
-\begin{subfigure}{0.49\textwidth}\includegraphics[width=\textwidth]{ui_m2.png}\caption{M2 : Sankey des flux et prix duaux}\end{subfigure}\\[6pt]
-\begin{subfigure}{0.49\textwidth}\includegraphics[width=\textwidth]{ui_m3.png}\caption{M3 : commandes, stocks, calendrier}\end{subfigure}\hfill
-\begin{subfigure}{0.49\textwidth}\includegraphics[width=\textwidth]{ui_m4.png}\caption{M4 : planning des tournées}\end{subfigure}
-\caption{Onglets de résultats détaillés par module.}
-\end{figure}
-
-\begin{figure}[H]\centering
-\begin{subfigure}{0.49\textwidth}\includegraphics[width=\textwidth]{ui_comparaison.png}\caption{Comparaison de scénarios}\end{subfigure}\hfill
-\begin{subfigure}{0.49\textwidth}\includegraphics[width=\textwidth]{ui_export.png}\caption{Export et historique SQLite}\end{subfigure}
-\caption{Pages « Comparaison de scénarios » et « Export \& historique ».}
-\end{figure}
-
-% ================================================================= 5
-\chapter{Scénarios, résultats et analyse}
-\section{Scénarios étudiés}
-\begin{table}[H]\centering\small
-\caption{Scénarios simulés.}
-\begin{tabularx}{\textwidth}{lX}
-\toprule
-Scénario & Paramétrage \\
-\midrule
-S0 — Référence & données nominales \\
-S1 — Transport +30\,\% & coûts de transport aval, amont et kilométrique multipliés par 1,3 (hausse du carburant) \\
-S2 — Panne entrepôt & le site W2 (La Manouba), retenu en S0, devient indisponible \\
-S3 — Défaillance fournisseur & la coopérative laitière du Nord (F1) perd 60\,\% de sa capacité \\
-S4 — Demande +15\,\% & demande de tous les magasins multipliée par 1,15 (en plus du pic saisonnier) \\
-S5 — Budget achats $-25$\,\% & budget d'achat hebdomadaire ramené de 400 à 300~kTND \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\section{Solution du scénario de référence}
-\subsection{M1 — réseau d'entrepôts}
-Le modèle ouvre \textbf{4 entrepôts} : un grand entrepôt à La Manouba (W2) qui dessert tout le Grand Tunis, le Nord
-et le Cap Bon (11 magasins), et trois petits entrepôts à Kairouan (W6), Sfax (W7) et Gabès (W8). Le coût annuel est
-de 1,070~MTND (0,720 de coûts fixes, 0,350 de distribution estimée) pour un CAPEX de 2,245~MTND, inférieur au budget
-de 3,2~MTND : le budget n'est donc pas contraignant, ce sont les \textbf{capacités froid} qui le sont (W2 et W6
-utilisés à plus de 96\,\%). W8, peu chargé (35\,\%), est ouvert car les capacités froid de W6 et W7 sont presque saturées et que
-Gabès, Médenine et Gafsa sont très éloignés des autres sites.
-
-\begin{table}[H]\centering\small
-\caption{Entrepôts ouverts (S0) : charge/capacité hebdomadaire.}
-\input{tables/m1_entrepots.tex}
-\end{table}
-
-\begin{figure}[H]\centering
-\begin{subfigure}{0.49\textwidth}\includegraphics[width=\textwidth]{carte_S0.png}\end{subfigure}\hfill
-\begin{subfigure}{0.49\textwidth}\includegraphics[width=\textwidth]{carte_S2.png}\end{subfigure}
-\caption{Réseaux optimisés en S0 et S2. Étoiles : entrepôts ; points : supermarchés colorés selon leur entrepôt ;
-losanges : fournisseurs ; pointillés verts : flux d'approvisionnement (épaisseur $\propto$ volume) ; traits : tournées M4.}
-\label{fig:cartes}
-\end{figure}
-
-\subsection{M2 — approvisionnement et interprétation duale}
-\begin{figure}[H]\centering
-\includegraphics[width=0.95\textwidth]{m2_flux_duals.png}
-\caption{Flux fournisseurs $\rightarrow$ entrepôts et prix duaux des capacités saturées (S0).}
-\end{figure}
-Le coût d'achat est de 3,566~MTND et le transport amont de 110~kTND. Plusieurs enseignements découlent de la dualité :
-\begin{itemize}
-\item La \textbf{laiterie du Sahel} (F2, la moins chère mais de qualité 7,2) est saturée : une palette de capacité
-supplémentaire ferait économiser \textbf{120~TND}. La qualité moyenne minimale du lait (7,5) est obtenue en la mélangeant
-avec la coopérative du Nord (qualité 8,6), plus chère : c'est exactement le mécanisme d'un problème de mélange.
-\item Le domaine de Jendouba (légumes, 40~TND) et la minoterie du Kef (céréales, 3~TND) sont aussi saturés.
-\item Le \textbf{plafond de CO\textsubscript{2}} (44~t) est actif avec un prix dual de \textbf{6\,305~TND/t} :
-assouplir la contrainte d'une tonne économiserait 6,3~kTND. Ce chiffre, très supérieur au prix du carbone sur les
-marchés européens, montre que le plafond est ambitieux. Comme $E_{\max}$ borne linéairement les palettes·km, le coût
-de transport amont est exactement fixé à $\tau' E_{\max}\cdot 1000/e = 110$~kTND.
-\item Les contraintes de qualité sont actives pour les légumes à W7 et W8 (prix duaux de 92 et 202~TND) : la qualité
-minimale y coûte cher car les fournisseurs proches (Gabès, qualité 6,5) sont en dessous du seuil.
-\end{itemize}
-
-\begin{table}[H]\centering\small
-\caption{Coûts rendus $c_{wp}$ transmis au module 3 (TND/palette).}
-\input{tables/m2_cout_rendu.tex}
-\end{table}
-
-\subsection{M3 — commandes et stocks}
-\begin{figure}[H]\centering
-\includegraphics[width=\textwidth]{m3_W2.png}
-\caption{Plan de commandes et stocks de l'entrepôt W2 (S0).}
-\label{fig:m3}
-\end{figure}
-Le plan comporte 168 lancements. Les produits frais (durée de vie 1 à 2 semaines) sont commandés presque chaque semaine (48 lancements sur 48
-possibles pour les légumes) et leur stock reste au niveau du stock de sécurité 92\,\% du temps : la contrainte de péremption interdit toute anticipation importante.
-Les produits secs, au contraire, sont commandés une semaine sur deux (céréales) ou environ toutes les quatre semaines (huile) :
-le coût fixe de commande (400–450~TND) est amorti sur des lots plus gros, au prix d'un stock moyen plus élevé
-(figure~\ref{fig:m3}). Le compromis coût de lancement / coût de stockage est donc arbitré produit par produit.
-Tous les besoins sont servis (taux de service 100\,\%), y compris pendant l'Aïd (semaine 10, +33\,\%).
-
-\subsection{M4 — tournées}
-\begin{figure}[H]\centering
-\includegraphics[width=0.92\textwidth]{m4_gantt.png}
-\caption{Planning des 13 tournées du jour de pointe (semaine 10).}
-\end{figure}
-\begin{table}[H]\centering\footnotesize
-\caption{Tournées du jour de pointe (S0).}
-\input{tables/m4_tournees.tex}
-\end{table}
-Treize tournées sont nécessaires, dont une sur camion loué (W2 dispose de 5 camions propres mais en utilise 6). Le
-remplissage moyen est de 79\,\% et aucun retard n'est constaté. Quatre tournées atteignent ou frôlent la durée maximale
-de 10~h : c'est la contrainte de temps, plus que la capacité, qui limite le regroupement des magasins éloignés (Le Kef,
-Jendouba, Gafsa, Médenine). Les modèles sont résolus à l'optimum en moins d'une seconde.
-
-\section{Comparaison des scénarios}
-\begin{table}[H]\centering\footnotesize
-\caption{Indicateurs clés par scénario (horizon de 12 semaines).}
-\label{tab:kpi}
-\input{tables/kpi_scenarios.tex}
-\end{table}
-
-\begin{figure}[H]\centering
-\includegraphics[width=0.85\textwidth]{couts_scenarios.png}
-\caption{Décomposition du coût logistique hors achats (kTND) par scénario.}
-\end{figure}
-
-\paragraph{S1 — Hausse des coûts de transport de 30\,\%.} Le coût total augmente de 2,3\,\% (+98~kTND) dont 65~kTND sur
-la distribution et 33~kTND sur l'approvisionnement. La configuration du réseau est \textbf{inchangée} : la solution S0
-est robuste à une hausse modérée du transport. L'analyse de sensibilité ci-dessous précise jusqu'où.
-
-\paragraph{S2 — Panne de l'entrepôt de La Manouba.} Le modèle reconfigure entièrement le Nord : un grand entrepôt à
-Grombalia (W4) et un petit à Bizerte (W3) remplacent W2, et W8 est fermé, Gabès et Médenine étant repris par Sfax.
-Le surcoût n'est que de \textbf{+0,6\,\%} (26~kTND), car la solution de remplacement est quasi-optimale (le coût annuel
-de M1 passe de 1,070 à 1,075~MTND). La distance moyenne de service augmente de 59 à 64~km, et il faut une tournée de
-plus. Ce scénario montre l'intérêt d'avoir identifié une \emph{solution de repli} : en cas de perte de W2, la
-reconfiguration W3+W4 est économiquement très proche.
-
-\paragraph{S3 — Défaillance de la coopérative laitière du Nord.} Le module M2 compense la perte de capacité de F1 par
-la \textbf{centrale d'import de Radès} (F9, 335 palettes de lait), 25\,\% plus chère. Le surcoût est de +1,3\,\% et la
-qualité moyenne pondérée baisse de 7,50 à 7,37, car F1 était le fournisseur de meilleure qualité. Le réseau
-d'entrepôts et les tournées ne changent pas : la perturbation est absorbée au niveau tactique.
-
-\paragraph{S4 — Hausse de la demande de 15\,\%.} Le coût total augmente de 14,8\,\%, surtout par les achats. Le modèle
-M1 choisit une configuration différente avec \textbf{moins} d'entrepôts mais plus grands : W6 passe en taille L et
-absorbe les clients de W8. Le coût par palette baisse légèrement (1\,086 contre 1\,088~TND) : c'est un effet
-d'\textbf{économie d'échelle}, les coûts fixes étant répartis sur plus de volume. Le nombre de lancements baisse
-(140 contre 168), les lots étant plus gros.
-
-\paragraph{S5 — Budget d'achat réduit de 25\,\%.} C'est le scénario le plus coûteux pour le service : 245~kTND de
-pénalités de ventes perdues et un taux de service de 99,14\,\%. Le modèle anticipe les achats de produits secs les
-semaines où le budget le permet, mais ne peut pas stocker de produits frais. Les ventes perdues portent \textbf{toutes}
-sur l'huile d'olive (33,6 palettes) : par dinar de budget, c'est le produit dont la rupture « coûte » le moins, puisque
-la pénalité $c_{wp}+\lambda_0$ rapportée au prix est la plus faible ($7\,300/4\,300\approx 1,7$ contre
-$3\,900/900\approx 4,3$ pour le lait). Ce résultat met en évidence l'importance du choix des pénalités, et justifierait
-en pratique des pénalités fondées sur la marge ou l'importance commerciale des produits.
-
-\begin{figure}[H]\centering
-\includegraphics[width=\textwidth]{m3_W2_S5.png}
-\caption{S5 : sous contrainte budgétaire, l'huile n'est plus commandée lors des semaines tendues.}
-\end{figure}
-
-\section{Analyse de sensibilité au coût de transport}
-Nous avons fait varier le multiplicateur des coûts de transport de 0,6 à 3 en relançant toute la chaîne.
-\begin{figure}[H]\centering
-\includegraphics[width=0.92\textwidth]{sensibilite_transport.png}
-\caption{Coût total et nombre d'entrepôts ouverts en fonction du coût de transport.}
-\end{figure}
-\begin{table}[H]\centering\small
-\caption{Configuration optimale selon le multiplicateur de transport.}
-\input{tables/sensibilite.tex}
-\end{table}
-Le nombre d'entrepôts croît avec le coût du transport (3 $\rightarrow$ 4 $\rightarrow$ 5) : un transport cher pousse à
-rapprocher les entrepôts des magasins. La configuration S0 reste optimale sur l'intervalle $[1,0\,;\,1,6]$, ce qui
-confirme sa robustesse. Au-delà d'un doublement, un cinquième entrepôt (Bizerte ou Cap Bon) devient rentable. Le coût
-total croît à peu près linéairement (environ 0,32~MTND par unité de multiplicateur) : chaque changement de
-configuration limite la hausse.
-
-\section{Synthèse}
-\begin{itemize}
-\item Le réseau W2(L)+W6+W7+W8 est robuste : il résiste à une hausse du transport jusqu'à +60\,\%, et sa principale
-vulnérabilité (W2) dispose d'une solution de repli à +0,6\,\% de coût.
-\item Les leviers les plus rentables sont dans l'approvisionnement : capacité de la laiterie du Sahel (120~TND/palette)
-et plafond de CO\textsubscript{2} (6,3~kTND/t).
-\item Le budget d'achat est le paramètre le plus critique pour le niveau de service ; une baisse de 25\,\% coûte
-0,9 point de service.
-\item L'interconnexion des modules est essentielle : une panne (S2) modifie M1, ce qui modifie les distances en M2, les
-coûts rendus et capacités en M3, puis les tournées en M4.
-\end{itemize}
-
-% ================================================================= 6
-\chapter{Limites et perspectives}
-\section{Limites}
-\begin{itemize}
-\item \textbf{Décomposition hiérarchique :} la résolution séquentielle M1 $\rightarrow$ M4 n'est pas globalement
-optimale. M1 estime le coût de distribution par une distance directe magasin–entrepôt, alors que le coût réel est
-celui des tournées (M4).
-\item \textbf{Distances estimées :} la distance routière est approchée par Haversine $\times$ 1,25. Un vrai graphe
-routier (OpenStreetMap) et un calcul de plus courts chemins seraient plus précis, notamment en zone montagneuse.
-\item \textbf{Demande déterministe :} la demande et la saisonnalité sont supposées connues ; l'incertitude n'est prise
-en compte qu'au travers des stocks de sécurité et des scénarios.
-\item \textbf{Formulation MTZ :} sa relaxation est faible ; elle convient à 10–15 clients par dépôt mais ne passerait pas
-à l'échelle sur des centaines de magasins.
-\item \textbf{Licence :} la licence Gurobi restreinte (\texttt{pip}) limite chaque modèle à 2\,000 variables et
-contraintes ; une licence académique est nécessaire pour des instances plus grandes.
-\item \textbf{Pénalités :} comme l'a montré S5, la priorisation des ruptures dépend directement de la calibration des
-pénalités.
-\end{itemize}
-
-\section{Perspectives}
-\begin{itemize}
-\item \textbf{Boucle de rétroaction M4 $\rightarrow$ M1} : réinjecter le coût réel des tournées par magasin dans M1 et
-itérer jusqu'à convergence, ou intégrer M1 et M3 dans un même PLM.
-\item \textbf{Optimisation robuste ou stochastique} (scénarios de demande à deux étapes) pour la localisation.
-\item \textbf{VRP à grande échelle} : coupes de capacité arrondies en \emph{callbacks} Gurobi (\emph{lazy constraints}),
-génération de colonnes, ou métaheuristiques (ALNS) avec bornes fournies par la relaxation.
-\item \textbf{Multi-compartiments} : camions bi-température (froid/sec) et contraintes de compatibilité.
-\item \textbf{Objectif multicritère} : front de Pareto coût / CO\textsubscript{2} / service par la méthode $\varepsilon$-contrainte,
-déjà facilitée par la contrainte d'émissions de M2.
-\item \textbf{Déploiement} : connexion à une base PostgreSQL et à des données réelles de ventes, gestion des utilisateurs.
-\end{itemize}
-
-\chapter*{Conclusion}
-\addcontentsline{toc}{chapter}{Conclusion}
-\markboth{Conclusion}{}
-SmartFood montre qu'une chaîne logistique alimentaire peut être pilotée par un écosystème cohérent de modèles
-d'optimisation interconnectés couvrant les trois classes PL, PLNE et PLM. Chaque module répond à un niveau de
-décision — localisation, approvisionnement, stocks, tournées — et transmet ses résultats au suivant. L'application
-rend ces modèles accessibles à un décideur non spécialiste : import des données, construction de scénarios en
-quelques clics, restitution visuelle et export. Les scénarios montrent la robustesse du réseau proposé, mettent en
-évidence les leviers économiques révélés par la dualité et quantifient l'impact des aléas sur le coût et le service.
-
+% ================================================================= ANNEXES
 \appendix
 \chapter{Installation et exécution}
 \begin{lstlisting}
