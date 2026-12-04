@@ -104,6 +104,9 @@ def solve_depot(ds: Dataset, depot: pd.Series, clients: pd.DataFrame, verbose=Fa
         "status": "optimal" if m.Status == GRB.OPTIMAL else "réalisable", "entrepot": depot["entrepot"],
         "cout": m.ObjVal, "km": km.getValue(), "nb_tournees": len(routes), "location": int(round(rent.X)),
         "retard_total": float(sum(v.X for v in late.values())), "routes": routes, "coords": coords,
+        "termes": {"km": ckm * km.getValue(), "camions": p["cout_fixe_camion"] * n_routes.getValue(),
+                   "location": (p["cout_location_camion"] - p["cout_fixe_camion"]) * rent.X,
+                   "retard": p["penalite_retard_min"] * sum(v.X for v in late.values())},
         "gap": m.MIPGap, "temps_s": m.Runtime, "model_size": _size(m),
     }
 
@@ -129,6 +132,7 @@ def solve(ds: Dataset, m1: dict, m3: dict, week: int | None = None, verbose=Fals
         "cout_horizon": sum(r["cout"] for r in ok) * freq * len(ds.T),
         "nb_camions": sum(r["nb_tournees"] for r in ok), "nb_location": sum(r["location"] for r in ok),
         "retard_total": sum(r["retard_total"] for r in ok),
+        "termes": {t: sum(r["termes"][t] for r in ok) for t in ("km", "camions", "location", "retard")},
         "taux_remplissage": float(routes["taux_remplissage"].mean()) if len(routes) else 0.0,
     }
 

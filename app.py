@@ -10,7 +10,7 @@ import pandas as pd
 import streamlit as st
 from streamlit_folium import st_folium
 
-from smartfood import export, pipeline, viz
+from smartfood import export, formulations, pipeline, viz
 from smartfood.data import TABLES, load_excel, load_folder, load_uploaded, validate
 
 st.set_page_config(page_title="SmartFood – Aide à la décision", page_icon="🥕", layout="wide")
@@ -208,6 +208,7 @@ elif page == "🗺️ Résultats":
         b.dataframe(pd.DataFrame(k, index=["valeur"]).T.astype(str), use_container_width=True, height=460)
     with t1:
         m1 = r["m1"]
+        formulations.render(st, "m1", m1)
         st.markdown(f"**Statut :** {m1['status']} · coût annuel {fmt_tnd(m1['objectif_annuel'])} "
                     f"(fixe {fmt_tnd(m1['cout_fixe_annuel'])}, transport {fmt_tnd(m1['cout_transport_annuel'])}) · "
                     f"{m1['model_size']['variables']} variables binaires · {m1['temps_s']:.2f} s")
@@ -216,6 +217,7 @@ elif page == "🗺️ Résultats":
         st.dataframe(m1["affectation"].round(1), use_container_width=True, hide_index=True)
     with t2:
         m2 = r["m2"]
+        formulations.render(st, "m2", m2)
         st.markdown(f"**Statut :** {m2['status']} · achats {fmt_tnd(m2['cout_achat'])} · transport amont "
                     f"{fmt_tnd(m2['cout_transport'])} · CO₂ {m2['co2_tonnes']:.1f}/{m2['co2_max']:.0f} t "
                     f"(prix dual CO₂ : {m2['co2_dual']:.0f} TND/t)")
@@ -227,6 +229,7 @@ elif page == "🗺️ Résultats":
                      use_container_width=True)
     with t3:
         m3 = r["m3"]
+        formulations.render(st, "m3", m3)
         st.markdown(f"**Statut :** {m3['status']} · {m3['nb_commandes']} lancements · stockage "
                     f"{fmt_tnd(m3['cout_stockage'])} · ventes perdues {m3['ventes_perdues']:.1f} pal. · "
                     f"gap {m3['gap']*100:.2f} %")
@@ -237,6 +240,7 @@ elif page == "🗺️ Résultats":
         st.plotly_chart(viz.fig_m3_heatmap(r), use_container_width=True)
     with t4:
         m4 = r["m4"]
+        formulations.render(st, "m4", m4)
         st.markdown(f"**Semaine routée :** S{m4['semaine']} · {m4['nb_camions']} tournées "
                     f"({m4['nb_location']} camion(s) loué(s)) · {m4['km_jour']:.0f} km · coût journalier "
                     f"{m4['cout_jour']:,.0f} TND")
