@@ -37,6 +37,16 @@ FORMULATIONS: dict[str, dict] = {
             (r"n_{\min} \le \sum_{w,s} y_{ws} \le n_{\max}", "nombre d'entrepôts"),
             (r"x_{wc} = 0 \ \text{ si } \ \delta_{wc} > D_{\max}", "distance maximale (fraîcheur)"),
         ],
+        "parametres": [
+            (r"a_w", "disponibilité du site w (1 = disponible, 0 = en panne / indisponible dans le scénario)"),
+            (r"\bar d^{F}_c,\ \bar d^{S}_c", "demande hebdomadaire moyenne du magasin c en produits froids / secs (palettes)"),
+            (r"\Phi^{F}_{ws},\ \Phi^{S}_{ws}", "capacité de débit froid / sec du site w en taille s (palettes par semaine)"),
+            (r"K_{ws}", "coût d'investissement (CAPEX) pour ouvrir le site w en taille s (TND)"),
+            (r"B", "budget d'investissement total (3 200 000 TND)"),
+            (r"n_{\min},\ n_{\max}", "nombre minimal et maximal d'entrepôts ouverts (2 et 5)"),
+            (r"D_{\max}", "distance maximale entrepôt → magasin pour garantir la fraîcheur (260 km)"),
+            (r"\delta_{wc}", "distance routière site w → magasin c (km, distance à vol d'oiseau × 1,25)"),
+        ],
         "techniques": [
             "La contrainte de liaison est écrite magasin par magasin (forme désagrégée) plutôt qu'en une seule "
             "contrainte par site : la relaxation linéaire est plus proche de l'optimum entier, donc le "
@@ -68,6 +78,16 @@ FORMULATIONS: dict[str, dict] = {
              "qualité moyenne ≥ minimum (contrainte de mélange linéarisée)"),
             (r"x_{fwp} \le \alpha\, D_{wp} \quad \forall f,w,p", "au plus 75 % chez un même fournisseur (diversification)"),
             (r"\sum_{f,w,p} \frac{e\,\delta_{fw}}{1000}\, x_{fwp} \le E_{\max}", "plafond de CO₂ (tonnes)"),
+        ],
+        "parametres": [
+            (r"D_{wp}", "demande du produit p à l'entrepôt w sur l'horizon (palettes), issue des affectations de M1"),
+            (r"\kappa_{fp}", "capacité du fournisseur f pour le produit p sur l'horizon (palettes)"),
+            (r"\theta_{fp}", "note de qualité du produit p chez le fournisseur f (sur 10)"),
+            (r"\underline{\theta}_p", "qualité moyenne minimale exigée pour le produit p (sur 10)"),
+            (r"\alpha", "part maximale de la demande achetée chez un même fournisseur (0,75)"),
+            (r"e", "émission de CO₂ par palette et par km (0,08 kg) ; division par 1000 pour passer en tonnes"),
+            (r"\delta_{fw}", "distance fournisseur f → entrepôt w (km)"),
+            (r"E_{\max}", "plafond d'émissions de CO₂ de l'approvisionnement (44 t)"),
         ],
         "techniques": [
             "Linéarisation d'un ratio : « moyenne ≥ θ » s'écrit Σθx / Σx ≥ θ, non linéaire ; en multipliant par "
@@ -111,6 +131,18 @@ FORMULATIONS: dict[str, dict] = {
             (r"\sum_{p\,\in\,\text{froid}} I_{wpt} \le \Sigma^{F}_w \quad (\text{et sec})", "place dans l'entrepôt (taille venue de M1)"),
             (r"\sum_{p\,\in\,\text{froid}} q_{wpt} \le \Phi^{F}_w \quad (\text{et sec})", "capacité de réception des camions"),
             (r"\sum_{w,p} c_{wp}\, q_{wpt} \le B_t \quad \forall t", "budget d'achat de la semaine"),
+        ],
+        "parametres": [
+            (r"D_{wpt}", "demande du produit p à l'entrepôt w en semaine t (palettes)"),
+            (r"I_{wp,0}", "stock initial au début de l'horizon (égal au stock de sécurité ss_wp)"),
+            (r"M_{wpt}", "grand M : demande restante de t à la fin de l'horizon + stock maximal autorisé"),
+            (r"m_p", "quantité minimale de commande (MOQ) du produit p (palettes)"),
+            (r"ss_{wp}", "stock de sécurité = ratio de sécurité du produit × demande hebdomadaire moyenne"),
+            (r"L_p", "durée de vie du produit p (semaines) : borne de péremption"),
+            (r"\Sigma^{F}_w,\ \Sigma^{S}_w", "capacité de stockage froid / sec de l'entrepôt w (palettes, selon la taille choisie en M1)"),
+            (r"\Phi^{F}_w,\ \Phi^{S}_w", "capacité de réception froid / sec par semaine = débit du site × 1,2"),
+            (r"c_{wp}", "coût rendu d'une palette (issu de M2), utilisé dans le budget"),
+            (r"B_t", "budget d'achat de la semaine t (400 000 TND)"),
         ],
         "techniques": [
             "Coût fixe et big-M : un coût fixe (payer 300 TND dès qu'on commande) n'est pas linéaire. On l'exprime "
@@ -158,6 +190,18 @@ FORMULATIONS: dict[str, dict] = {
             (r"t_i + s_i + \vartheta_{i0} \le t_0 + H + M(1 - x_{i0})", "tournée de 10 h maximum"),
             (r"\sum_{j} x_{0j} \ge \left\lceil \frac{\sum_j q_j}{Q} \right\rceil",
              "coupe : nombre minimum de camions (accélère la résolution)"),
+        ],
+        "parametres": [
+            (r"K", "nombre de camions propres de l'entrepôt (flotte selon la taille du site)"),
+            (r"q_j", "palettes à livrer au magasin j = demande de la semaine / 3 livraisons, arrondie au supérieur"),
+            (r"Q", "capacité d'un camion (14 palettes)"),
+            (r"s_i", "durée de service chez i = 20 min + 3 min par palette"),
+            (r"\vartheta_{ij}", "temps de trajet de i à j (minutes, vitesse 65 km/h)"),
+            (r"M", "grand M pour les contraintes de temps (1440 min = 24 h)"),
+            (r"a_j,\ b_j", "début et fin de la fenêtre horaire de livraison du magasin j (minutes depuis minuit)"),
+            (r"t_0", "heure de départ du dépôt (240 min = 4 h 00)"),
+            (r"H", "durée maximale d'une tournée (600 min = 10 h)"),
+            (r"\lceil \cdot \rceil", "arrondi à l'entier supérieur"),
         ],
         "techniques": [
             "MTZ (Miller–Tucker–Zemlin) : la variable de charge u_j élimine les sous-tours et impose la capacité "
@@ -235,8 +279,8 @@ def render(st, key: str, res: dict | None = None) -> None:
             z, unite, termes = opt
             st.markdown("#### Valeur optimale")
             st.latex(rf"Z_{n}^{{*}} = {z:,.0f}".replace(",", r"\,") + r"\ \text{TND}")
-            statut = res.get("status", "")
-            gap = res.get("gap")
+            statut = (res or {}).get("status", "")
+            gap = (res or {}).get("gap")
             info = f"{unite} · statut : {statut}"
             if gap is not None:
                 info += f" · gap {gap*100:.2f} %"
@@ -260,6 +304,13 @@ def render(st, key: str, res: dict | None = None) -> None:
             a, b = st.columns([5, 4])
             a.latex(rf"({i})\quad {expr}")
             b.markdown(f"<div style='padding-top:.9rem'>{desc}</div>", unsafe_allow_html=True)
+
+        if F.get("parametres"):
+            st.markdown("**Paramètres apparaissant dans les contraintes**")
+            for sym, desc in F["parametres"]:
+                a, b = st.columns([2, 8])
+                a.latex(sym)
+                b.markdown(f"<div style='padding-top:.9rem'>{desc}</div>", unsafe_allow_html=True)
 
         st.markdown("#### Techniques à retenir")
         for t in F["techniques"]:
