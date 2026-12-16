@@ -52,8 +52,9 @@ données, gardez les mêmes noms de fichiers/feuilles et de colonnes.
 
 ## Rapport
 
-`rapport/main.tex` (compiler avec `latexmk -pdf main.tex`) ; le PDF compilé est `rapport/main.pdf`.
-Photos des membres : `rapport/figures/membres/membre1.jpg` … `membre8.jpg`.
+`rapport/rapport_detaille.tex` (compiler avec `cd rapport && latexmk -pdf rapport_detaille.tex`, nécessite le paquet
+`texlive-lang-french`) ; le PDF compilé est `rapport/rapport_detaille.pdf`. Captures d'écran : `rapport/figures/captures/` ;
+photos des membres : `rapport/figures/membres/membre1.jpg` … `membre7.jpg`.
 
 ## Scénarios prédéfinis
 

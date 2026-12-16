@@ -1,0 +1,459 @@
+\documentclass[11pt,a4paper]{report}
+% ---------------------------------------------------------------- paquets
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\frenchbsetup{StandardLists=true}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx,float,caption,subcaption}
+\usepackage{booktabs,tabularx,array,multirow,longtable}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\usepackage{adjustbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+
+% ---------------------------------------------------------------- couleurs (sobres : noir et gris)
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{mid}{HTML}{4D4D4D}
+\definecolor{soft}{HTML}{808080}
+\definecolor{hair}{HTML}{BFBFBF}
+
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,
+            bookmarksnumbered=true,pdfborder={0 0 0}}
+
+% ---------------------------------------------------------------- mise en page générale
+\linespread{1.1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt}
+\setlength{\headheight}{14pt}
+\renewcommand{\arraystretch}{1.25}
+
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\graphicspath{{figures/}}
+
+\setlist{itemsep=3pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{label=\textbullet}
+\setlist[enumerate]{label=\arabic*.}
+
+\captionsetup{font=small,labelfont=bf,skip=8pt}
+
+% ---------------------------------------------------------------- titres
+\titleformat{\chapter}[hang]
+  {\huge\bfseries\color{ink}}
+  {\thechapter\hspace{12pt}\textcolor{hair}{|}\hspace{12pt}}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-10pt}{26pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{20pt}{8pt}
+\titleformat{\subsection}{\large\bfseries\color{mid}}{\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+
+% ---------------------------------------------------------------- en-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{soft}SmartFood}
+\fancyhead[R]{\small\color{soft}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\color{soft}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\color{hair}\hrule width\headwidth height\headrulewidth}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\small\color{soft}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+
+% ---------------------------------------------------------------- code
+\lstset{basicstyle=\ttfamily\small,backgroundcolor=\color{gray!8},frame=single,rulecolor=\color{gray!35},
+        breaklines=true,columns=fullflexible,keepspaces=true,
+        xleftmargin=4pt,xrightmargin=4pt,aboveskip=8pt,belowskip=8pt}
+
+% ---------------------------------------------------------------- encadrés
+\newtcolorbox{modelbox}[1]{colback=gray!4,colframe=mid,fonttitle=\bfseries,title=#1,
+  boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,breakable}
+\newtcolorbox{insight}{enhanced,colback=gray!6,colframe=gray!6,boxrule=0pt,sharp corners,
+  borderline west={2.5pt}{0pt}{mid},left=10pt,right=8pt,top=6pt,bottom=6pt,breakable}
+
+% ---------------------------------------------------------------- logo de l'établissement
+% Placez le fichier figures/logo.png ; sinon un cadre vide est affiché
+\newcommand{\logoetab}{%
+  \IfFileExists{figures/insat_logo.png}%
+    {\includegraphics[height=3cm,keepaspectratio]{insat_logo.png}}%
+    {\fcolorbox{hair}{white}{\parbox[c][3cm][c]{6cm}{\centering\color{soft}\footnotesize Logo de l'établissement}}}}
+
+% ---------------------------------------------------------------- photos des membres
+% Photo d'identité : placez figures/membres/membreN.jpg ; sinon un cadre vide est affiché
+\newcommand{\membre}[3]{%
+  \begin{minipage}[t]{0.23\textwidth}\centering
+    \IfFileExists{figures/membres/membre#1.jpg}%
+      {\includegraphics[width=2.6cm,height=3.2cm,keepaspectratio]{membres/membre#1.jpg}}%
+      {\fcolorbox{hair}{gray!6}{\parbox[c][3.2cm][c]{2.6cm}{\centering\color{soft}\footnotesize Photo\\d'identité}}}\\[6pt]
+    {\bfseries #2}\\ {\small\color{soft} #3}
+  \end{minipage}}
+
+\begin{document}
+\renewcommand{\tablename}{Tableau}
+
+% ================================================================= GARDE
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+
+  % --- logo de l'établissement
+  \vspace*{0.5cm}
+  \logoetab
+
+  \vspace{2.2cm}
+  {\large\color{mid}Travaux Pratiques de Recherche Opérationnelle — Rapport détaillé\par}
+
+  \vspace{0.6cm}
+  {\color{hair}\rule{0.6\textwidth}{0.6pt}\par}
+  \vspace{0.8cm}
+
+  {\fontsize{40}{46}\selectfont\bfseries\color{ink}SmartFood\par}
+
+  \vspace{0.6cm}
+  {\Large\color{ink}Suite intégrée d'aide à la décision pour la\\[0.15cm] chaîne d'approvisionnement alimentaire\par}
+
+  \vspace{0.8cm}
+  {\color{hair}\rule{0.6\textwidth}{0.6pt}\par}
+  \vspace{0.6cm}
+
+  {\normalsize\color{mid}Localisation $\cdot$ Approvisionnement $\cdot$ Stocks $\cdot$ Tournées — Python \& Gurobi\par}
+
+  \vspace{1.6cm}
+  \begin{tikzpicture}[node distance=0.55cm,
+      b/.style={rounded corners=2pt,draw=mid,line width=0.6pt,fill=gray!5,text width=2.9cm,minimum height=1.2cm,align=center,font=\footnotesize,inner sep=3pt}]
+    \node[b] (a) {\textbf{M1}\\Localisation (PLNE)};
+    \node[b,right=of a] (b) {\textbf{M2}\\Approvisionnement (PL)};
+    \node[b,right=of b] (c) {\textbf{M3}\\Stocks (PLM)};
+    \node[b,right=of c] (d) {\textbf{M4}\\Tournées (PLNE)};
+    \draw[-{Stealth},mid,thick] (a)--(b);
+    \draw[-{Stealth},mid,thick] (b)--(c);
+    \draw[-{Stealth},mid,thick] (c)--(d);
+  \end{tikzpicture}
+
+  \vfill
+  {\renewcommand{\arraystretch}{1.6}
+    \begin{tabular}{r@{\hspace{1em}}l}
+      \textbf{Organisation :}        & groupe de 7 étudiants             \\
+      \textbf{Encadrant :}           & Imen AJILI \\
+      \textbf{Établissement :}       & INSAT \\
+      \textbf{Année universitaire :} & 2026 -- 2027                      \\
+      \textbf{Date de remise :}      & 4 décembre 2026                  \\
+    \end{tabular}\par}
+  \vspace*{0.5cm}
+\end{titlepage}
+
+% ================================================================= MEMBRES
+\chapter*{Membres du groupe}
+\addcontentsline{toc}{chapter}{Membres du groupe}
+\markboth{Membres du groupe}{}
+\vspace{1cm}
+\begin{center}
+  \membre{1}{Mohamed Yassine\\BEN SLAMA}{Chef de projet}\hfill
+  \membre{2}{Semah SOUDENI}{Module 1 — Localisation}\hfill
+  \membre{3}{Youssef\\HADROUG}{Module 2 — Approvisionnement}\hfill
+  \membre{4}{Mohamed Bachar\\KHALIFA HEMISSI}{Module 3 — Stocks}\\[1.6cm]
+  \hspace*{\fill}\membre{5}{Souhayl HADDAR}{Module 4 — Tournées}\hfill
+  \membre{6}{Mohamed Ali\\BENBELGHITH}{Interface Streamlit}\hfill
+  \membre{7}{Rayen RJIBI}{Données \& visualisation}\hspace*{\fill}
+\end{center}
+\vfill
+
+
+\clearpage
+\tableofcontents
+
+% ================================================================= 1
+\chapter{Introduction}
+
+\section{Le problème réel}
+Un distributeur tunisien livre 26 supermarchés, de Bizerte à Médenine, à partir de 9 fournisseurs. Sa logistique doit
+gérer :
+\begin{itemize}
+  \item \textbf{des produits périssables} : le lait et les produits frais se conservent 1 à 2 semaines et exigent une
+        chaîne du froid ;
+  \item \textbf{une demande saisonnière} : pendant le Ramadan et l'Aïd, la consommation augmente de 20 à 33\,\% ;
+  \item \textbf{des décisions liées entre elles} : l'emplacement d'un entrepôt détermine les fournisseurs les plus
+        proches, la place disponible pour stocker et la longueur des tournées de livraison.
+\end{itemize}
+
+\section{Pourquoi une solution est nécessaire}
+Prises séparément, dans des tableurs, ces décisions donnent des entrepôts mal placés, des achats lointains, des
+ruptures ou des pertes pendant les pics et des camions mal remplis. Et personne ne peut évaluer rapidement un
+« et si… ? » (hausse du carburant, panne, fournisseur défaillant, budget réduit).
+
+\section{Notre solution : SmartFood}
+SmartFood est une application d'aide à la décision (Python, Streamlit, Gurobi) qui enchaîne \textbf{quatre modèles
+d'optimisation}, chacun transmettant son résultat au suivant :
+
+\begin{table}[H]
+  \centering\footnotesize
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.3cm}}
+    \toprule
+    \rowcolor{gray!15}
+    \textbf{Module} & \textbf{Question à laquelle il répond} & \textbf{Horizon} \\
+    \midrule
+    M1 — Localisation (PLNE) & Quels entrepôts ouvrir, de quelle taille, et quel magasin servir depuis chacun ? & stratégique \\
+    M2 — Approvisionnement (PL) & Combien acheter à chaque fournisseur, en respectant qualité, diversification et CO\textsubscript{2} ? & tactique \\
+    M3 — Stocks (PLM) & Quand commander et en quelle quantité, semaine par semaine, sans rupture ni péremption ? & tactique \\
+    M4 — Tournées (PLNE) & Quels itinéraires pour les camions, en respectant capacité et horaires de livraison ? & opérationnel \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{Ce qu'elle offre :} import et vérification des données (Excel, CSV, JSON) ; optimisation de toute la chaîne
+en environ une seconde ; simulation et comparaison de scénarios (coûts, demande, budgets, pannes, défaillance d'un
+fournisseur) ; résultats visuels et export (Excel, JSON, SQLite). Sur le jeu de référence, elle ouvre 4 entrepôts pour
+\textbf{4,24~MTND sur 12 semaines} (1\,088~TND par palette) avec \textbf{100\,\% de taux de service}.
+
+% ================================================================= 2
+\chapter{Démonstration : charger les données}
+
+\section{Lancement et import}
+On lance l'application avec \texttt{streamlit run app.py}. La page « Données » s'ouvre avec le jeu de référence déjà
+chargé (figure~\ref{fig:donnees}). Trois sources sont possibles :
+\begin{itemize}
+  \item \textbf{Jeu de référence} : les fichiers du dossier \texttt{data/} ;
+  \item \textbf{Classeur Excel} : une feuille par table, avec les noms du tableau~\ref{tab:tables} ;
+  \item \textbf{Fichiers CSV / JSON} : un fichier par table ; seules les tables fournies sont remplacées.
+\end{itemize}
+Après chaque import, l'application vérifie les colonnes, les identifiants (par exemple, un produit de la demande doit
+exister dans \texttt{produits}) et l'absence de demande négative. Elle affiche « Données valides et cohérentes » ou la
+liste des erreurs. Les tables et les paramètres restent modifiables directement dans la page.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{captures/01_donnees_accueil.png}
+  \caption{Page « Données » : source, validation, synthèse et éditeur de tables.}
+  \label{fig:donnees}
+\end{figure}
+
+\section{Données requises}
+\begin{table}[H]
+  \centering\footnotesize
+  \caption{Tables à fournir (fichier CSV ou feuille Excel de même nom).}
+  \label{tab:tables}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}X}
+    \toprule
+    \rowcolor{gray!15}
+    \textbf{Table} & \textbf{Description et colonnes} \\
+    \midrule
+    \texttt{produits} & Familles de produits : type (froid/sec), durée de vie (semaines), coût de stockage, frais
+      fixe de commande, quantité minimale de commande, qualité minimale, ratio de stock de sécurité. \\
+    \texttt{sites\_candidats} & Entrepôts possibles : coordonnées et, pour les tailles S et L, coût fixe annuel,
+      investissement, débits froid/sec, capacités de stockage, nombre de camions ; disponibilité (0/1). \\
+    \texttt{supermarches} & Points de vente : coordonnées, format (Hyper, Super, Proximité), fenêtre horaire de
+      livraison (début et fin, en minutes). \\
+    \texttt{demande} & Demande hebdomadaire de base de chaque magasin pour chaque produit (palettes). \\
+    \texttt{saisonnalite} & Coefficient multiplicateur de la demande pour chacune des 12 semaines. \\
+    \texttt{fournisseurs} & Identifiant, nom et coordonnées de chaque fournisseur. \\
+    \texttt{offres} & Pour chaque couple fournisseur–produit : prix (TND/palette), capacité sur l'horizon,
+      note de qualité sur 10. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Paramètres globaux (\texttt{parametres.json})}
+\begin{table}[H]
+  \centering\footnotesize
+  \caption{Paramètres globaux et valeurs de référence.}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X}
+    \toprule
+    \rowcolor{gray!15}
+    \textbf{Paramètre} & \textbf{Description (valeur de référence)} \\
+    \midrule
+    Horizon, semaines par an & Durée planifiée (12 semaines) ; conversion des coûts annuels (52). \\
+    Facteur de sinuosité & Rapport distance routière / distance à vol d'oiseau (1,25). \\
+    Coûts de transport & Aval, entrepôt $\to$ magasin (0,35 TND/palette·km) ; amont, fournisseur $\to$ entrepôt
+      (0,20) ; camion (2,2 TND/km). \\
+    Budget d'investissement & Investissement maximal pour ouvrir les entrepôts (3,2~MTND). \\
+    Distance maximale, nombre d'entrepôts & Distance maximale entrepôt–magasin (260~km) ; 2 à 5 entrepôts. \\
+    Part maximale d'un fournisseur & Pour un produit et un entrepôt, part maximale achetée chez un même fournisseur (75\,\%). \\
+    Plafond CO\textsubscript{2} & Émissions maximales de l'approvisionnement (44~t, à 0,08~kg/palette·km). \\
+    Budget d'achat hebdomadaire & Dépense maximale d'achat par semaine (400\,000~TND). \\
+    Pénalités & Demande non couverte (6\,000 TND/palette), vente perdue (3\,000), retard (15 TND/min). \\
+    Flotte & Capacité d'un camion (14 palettes) ; coût d'un camion propre (180 TND/jour) et d'un camion loué (450, 3 au plus). \\
+    Livraisons & 3 par semaine ; départ à 4h00 ; tournée de 10~h au plus ; 65~km/h ; 20~min + 3~min/palette par arrêt. \\
+    Scénario & Multiplicateurs (transport, demande, budgets), entrepôts indisponibles, capacité des fournisseurs. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ================================================================= 3
+\chapter{Démonstration : générer une solution}
+
+\section{Définir le scénario et lancer l'optimisation}
+Sur la page « Optimisation \& scénario » (figure~\ref{fig:scenario}), on choisit un scénario prédéfini ou on règle :
+les multiplicateurs de coût de transport et de demande, les budgets, les entrepôts indisponibles, les fournisseurs à
+capacité réduite et la semaine à router. Le bouton « Lancer l'optimisation intégrée » résout M1, M2, M3 puis M4.
+L'application affiche ensuite le coût total, le coût par palette, le taux de service, les entrepôts ouverts et le nombre
+de camions (figure~\ref{fig:kpi}). Si un module n'a pas de solution, par exemple parce que le budget est trop faible,
+la chaîne s'arrête et indique quel module a échoué.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.49\textwidth}\includegraphics[width=\textwidth]{captures/07_scenario_config.png}\caption{Paramétrage du scénario}\label{fig:scenario}\end{subfigure}\hfill
+  \begin{subfigure}[t]{0.49\textwidth}\includegraphics[width=\textwidth]{captures/08_optimisation_kpi.png}\caption{Indicateurs après résolution}\label{fig:kpi}\end{subfigure}
+  \caption{Page « Optimisation \& scénario ».}
+\end{figure}
+
+Les résultats se lisent dans la page « Résultats » : une vue d'ensemble du réseau (carte ou schéma) et un onglet par
+module. Chaque onglet s'ouvre sur un encadré « Formulation mathématique » qui donne le modèle et sa valeur optimale.
+Dans l'application, les quatre modules sont toujours résolus ensemble. Les sections suivantes indiquent, pour chaque
+module, la décision qu'il éclaire, les paramètres qui la font varier et la façon de lire ses résultats.
+
+% ----------------------------------------------------------------- M1
+\section{M1 — Où implanter les entrepôts}
+\paragraph{Besoin.} Choisir parmi 8 sites les entrepôts à ouvrir, leur taille (S ou L) et le magasin servi par
+chacun, en minimisant les coûts fixes annuels et le transport vers les magasins. Le choix respecte les capacités
+froid/sec, le budget d'investissement et la distance maximale.
+
+\paragraph{Quand l'utiliser.} Pour concevoir ou revoir le réseau : ouverture d'une région, fermeture ou panne d'un
+site, forte hausse de la demande ou du coût du transport. Les leviers sont le budget d'investissement, les sites
+indisponibles et les multiplicateurs de transport et de demande.
+
+\paragraph{Lire les résultats.} La ligne de statut donne le coût annuel (fixe + transport). Le graphique
+d'utilisation montre la charge de chaque entrepôt : une barre proche de 100\,\% signale la capacité qui limite le
+réseau. Le premier tableau donne la taille, la charge, les capacités et la flotte de chaque entrepôt ouvert ; le second
+indique l'entrepôt et la distance de chaque magasin.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth,height=0.42\textheight,keepaspectratio]{captures/m1_onglet_c.png}
+  \caption{Onglet « M1 · Localisation ».}
+\end{figure}
+
+\begin{insight}
+  \textbf{Référence :} 4 entrepôts, W2 La Manouba (L), W6 Kairouan, W7 Sfax et W8 Gabès (S), pour 1,07~MTND/an. Le
+  froid est saturé à W2 et W6 (plus de 96\,\%), alors que le budget n'est pas atteint (2,25 sur 3,2~MTND) : c'est donc la
+  capacité froid qui limite le réseau, pas l'argent.
+\end{insight}
+
+% ----------------------------------------------------------------- M2
+\section{M2 — Auprès de qui acheter}
+\paragraph{Besoin.} Répartir les achats de chaque entrepôt ouvert entre les fournisseurs, au coût minimal (prix +
+transport amont). Pour chaque produit, la qualité moyenne doit rester au-dessus du minimum, aucun fournisseur ne doit
+dépasser 75\,\% d'un approvisionnement et les émissions totales restent sous 44~t de CO\textsubscript{2}.
+
+\paragraph{Quand l'utiliser.} Lors de la négociation des contrats, en cas de défaillance d'un fournisseur ou d'un
+changement de politique de qualité ou de CO\textsubscript{2}. Les leviers sont la table \texttt{offres} (prix,
+capacités, qualité) et les capacités réduites du scénario.
+
+\paragraph{Lire les résultats.} Le diagramme de Sankey montre les volumes achetés à chaque fournisseur pour chaque
+entrepôt. Le graphique des \textbf{prix duaux} montre l'économie qu'apporterait une palette de capacité supplémentaire
+chez un fournisseur : une valeur non nulle désigne un fournisseur saturé, avec qui négocier en priorité. La ligne de
+statut donne le prix dual du CO\textsubscript{2}, c'est-à-dire le coût d'une tonne de plafond en moins. Le tableau
+des coûts rendus (achat + transport) est transmis à M3.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth,height=0.42\textheight,keepaspectratio]{captures/m2_onglet_c.png}
+  \caption{Onglet « M2 · Approvisionnement ».}
+\end{figure}
+
+\begin{insight}
+  \textbf{Référence :} 3,57~MTND d'achats et 110~kTND de transport. La laiterie du Sahel (F2) est saturée : chaque
+  palette de capacité supplémentaire ferait économiser 120~TND. Le plafond de CO\textsubscript{2} est atteint, avec un
+  prix dual de 6\,305~TND par tonne.
+\end{insight}
+
+% ----------------------------------------------------------------- M3
+\section{M3 — Quand et combien commander}
+\paragraph{Besoin.} Planifier, semaine par semaine sur 12 semaines, les commandes de chaque entrepôt et de chaque
+produit. Il faut arbitrer entre les frais fixes de commande et le coût de stockage, en respectant le stock de
+sécurité, la péremption, la place en entrepôt, la capacité de réception et le budget d'achat hebdomadaire.
+
+\paragraph{Quand l'utiliser.} Pour préparer un trimestre ou un pic (Ramadan, Aïd), ou pour évaluer l'effet d'une
+réduction de budget. Les leviers sont le budget d'achat et la table \texttt{produits} (durée de vie, coûts, stock de
+sécurité).
+
+\paragraph{Lire les résultats.} La ligne de statut donne le nombre de commandes, le coût de stockage et les
+\textbf{ventes perdues} : une valeur non nulle signale un budget ou une capacité insuffisants. Pour l'entrepôt
+choisi, les barres de commandes au-dessus de la demande (pointillés) indiquent une anticipation. Dans le graphique des
+stocks, une courbe plate au niveau du stock de sécurité correspond à un produit frais réapprovisionné chaque semaine ;
+une courbe en dents de scie, à un produit sec commandé en gros lots. Le calendrier montre toutes les commandes
+(entrepôt × produit × semaine).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth,height=0.42\textheight,keepaspectratio]{captures/m3_onglet_c.png}
+  \caption{Onglet « M3 · Stocks » (entrepôt W2).}
+\end{figure}
+
+\begin{insight}
+  \textbf{Référence :} 168 commandes. Les légumes sont commandés toutes les semaines (48 commandes sur 48 possibles),
+  l'huile environ une fois par mois (12 commandes). Il n'y a aucune vente perdue, y compris pendant l'Aïd (+33\,\%).
+\end{insight}
+
+% ----------------------------------------------------------------- M4
+\section{M4 — Comment livrer les magasins}
+\paragraph{Besoin.} Construire, pour chaque entrepôt, les tournées d'un jour de livraison de la semaine de pointe :
+camions de 14 palettes, fenêtres horaires des magasins, tournées de 10~h au plus, flotte propre complétée si nécessaire
+par des camions loués.
+
+\paragraph{Quand l'utiliser.} Pour l'organisation quotidienne, le dimensionnement de la flotte et la décision de louer
+des camions, en particulier les jours de pointe. Les leviers sont la semaine routée, le multiplicateur de transport et
+les paramètres de flotte.
+
+\paragraph{Lire les résultats.} La ligne de statut donne le nombre de tournées, de camions loués, les kilomètres et le
+coût journalier. Dans le diagramme de Gantt, une barre qui atteint 14h00 signifie que la limite de 10~h est atteinte :
+c'est alors le temps, plus que la capacité, qui limite la tournée. Dans le tableau, vérifier le taux de remplissage
+(camions sous-utilisés) et la colonne \texttt{retard\_min} (une valeur non nulle signifie qu'une fenêtre horaire n'est
+pas respectée).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth,height=0.42\textheight,keepaspectratio]{captures/m4_onglet_c.png}
+  \caption{Onglet « M4 · Tournées ».}
+\end{figure}
+
+\begin{insight}
+  \textbf{Référence (semaine 10, Aïd) :} 13 tournées dont 1 sur camion loué, 2\,718~km, 79\,\% de remplissage moyen,
+  aucun retard, pour 8\,589~TND par jour. Quatre tournées atteignent la limite de 10~h.
+\end{insight}
+
+% ================================================================= 4
+\chapter{Comparer les scénarios et exporter}
+
+\section{Comparaison}
+La page « Comparaison de scénarios » calcule les six scénarios prédéfinis en quelques secondes et affiche les coûts, un
+indicateur au choix et les écarts par rapport au premier scénario sélectionné (figure~\ref{fig:comp}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\textwidth,height=0.3\textheight,keepaspectratio]{captures/14_comparaison_couts_c.png}
+  \caption{Comparaison des six scénarios prédéfinis.}
+  \label{fig:comp}
+\end{figure}
+
+\begin{table}[H]
+  \centering\footnotesize
+  \caption{Effet de chaque scénario par rapport à la référence S0 (4,24~MTND).}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.2cm}c>{\raggedright\arraybackslash}X}
+    \toprule
+    \rowcolor{gray!15}
+    \textbf{Scénario} & \textbf{$\Delta$ coût} & \textbf{Ce qui change} \\
+    \midrule
+    S1 — Transport +30\,\% & +2,3\,\% & Réseau inchangé : la solution est robuste au prix du transport. \\
+    S2 — Panne de W2 & +0,6\,\% & W4 Grombalia (L) et W3 Bizerte remplacent W2 : la solution de repli est peu coûteuse. \\
+    S3 — Laiterie du Nord $-60$\,\% & +1,3\,\% & Import du lait par Radès ; la qualité moyenne passe de 7,50 à 7,37. \\
+    S4 — Demande +15\,\% & +14,8\,\% & 3 entrepôts plus grands ; le coût par palette baisse légèrement (économie d'échelle). \\
+    S5 — Budget d'achat $-25$\,\% & +2,4\,\% & Le service tombe à 99,14\,\% : l'huile d'olive n'est plus servie les semaines tendues. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Export}
+La page « Export \& historique » télécharge les résultats d'un scénario en Excel (une feuille par table) ou en JSON, et
+enregistre l'exécution dans la base SQLite \texttt{results/smartfood.db}. On y retrouve l'historique des exécutions,
+avec leurs paramètres, leur coût total et leur taux de service.
+
+\end{document}
